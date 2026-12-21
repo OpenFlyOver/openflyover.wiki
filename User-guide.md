@@ -533,7 +533,7 @@ In "Expert" mode, keyframes ◆ vary a setting along the track.
 
 <details><summary>Show the details (5 rows)</summary>
 
-<table class="wide"><thead><tr><th>Track</th><th>What varies</th><th>Where ◀ ◇ ▶ are</th></tr></thead><tbody><tr><td>"Vitesse"</td><td>The speed of the marker.</td><td>Header of the "Vitesse" track.</td></tr><tr><td>"Exposition", "Soleil"</td><td>The exposure, the time of the sun.</td><td>"Lumière" tab.</td></tr><tr><td>"Saturation", "Contraste", "Température", "Vignettage", "Vibrance", "Teinte", "Ombres", "Hautes lumières"</td><td>The colours.</td><td>"Lumière" › "Couleurs".</td></tr><tr><td>"Étiquettes"</td><td>The opacity of the 3D labels.</td><td>"Habillage" › "Étiquettes 3D".</td></tr><tr><td>"Météo"</td><td>The share of weather visible, from 0 to 100%: sky, clouds in "Météo" mode, weather panel.</td><td>"Météo", under "Météo de la sortie".</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Track</th><th>What varies</th><th>Where ◀ ◇ ▶ are</th></tr></thead><tbody><tr><td>"Vitesse"</td><td>The speed of the marker.</td><td>Header of the "Vitesse" track.</td></tr><tr><td>"Exposition", "Soleil"</td><td>The exposure, the time of the sun.</td><td>"Lumière" tab.</td></tr><tr><td>"Saturation", "Contraste", "Température", "Vignettage", "Vibrance", "Teinte", "Ombres", "Hautes lumières"</td><td>The colours.</td><td>"Lumière" › "Couleurs".</td></tr><tr><td>"Étiquettes"</td><td>The opacity of the 3D labels.</td><td>"Carte" › "Étiquettes 3D".</td></tr><tr><td>"Météo"</td><td>The share of weather visible, from 0 to 100%: sky, clouds in "Météo" mode, weather panel.</td><td>"Météo", under "Météo de la sortie".</td></tr></tbody></table>
 
 </details>
 
@@ -556,7 +556,7 @@ Photos, videos and music are saved in the project and placed on the timeline.
 
 <details><summary>Show the details (6 rows)</summary>
 
-<table class="wide"><thead><tr><th>Setting</th><th>What it changes</th></tr></thead><tbody><tr><td>"Caler sur la trace"</td><td>Places the video where the marker passes at the time it was filmed.</td></tr><tr><td>"Décalage de l'horloge"</td><td>Corrects a wrong camera clock.</td></tr><tr><td>"Suivre la vitesse du survol"</td><td>Plays the video at the pace of the marker. It is then silent.</td></tr><tr><td>"Photos sur le relief"</td><td>In "Habillage" › "Étiquettes 3D". On by default: each media stands on the terrain as a pin with a thumbnail.</td></tr><tr><td>"Photos, là où elles ont été prises"</td><td>Only places a name on the map, at the GPS position of the photo.</td></tr><tr><td>"Position libre"</td><td>Places a photo or a text shown as a card to the percent.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Setting</th><th>What it changes</th></tr></thead><tbody><tr><td>"Caler sur la trace"</td><td>Places the video where the marker passes at the time it was filmed.</td></tr><tr><td>"Décalage de l'horloge"</td><td>Corrects a wrong camera clock.</td></tr><tr><td>"Suivre la vitesse du survol"</td><td>Plays the video at the pace of the marker. It is then silent.</td></tr><tr><td>"Photos sur le relief"</td><td>In "Carte" › "Étiquettes 3D". On by default: each media stands on the terrain as a pin with a thumbnail.</td></tr><tr><td>"Photos, là où elles ont été prises"</td><td>Only places a name on the map, at the GPS position of the photo.</td></tr><tr><td>"Position libre"</td><td>Places a photo or a text shown as a card to the percent.</td></tr></tbody></table>
 
 </details>
 
@@ -622,9 +622,9 @@ The overlay draws on the film the titles, the counters, the profile, the minimap
 
 ### Options of the 3D labels
 
-- "Étiquettes 3D" chooses what shows: named GPX points, start and finish, photos, "Photos sur le relief".
+- "Étiquettes 3D", in the "Carte" tab, chooses what shows: named GPX points, start and finish, photos, "Photos sur le relief".
 - "Bornes kilométriques" adds a label at each kilometre.
-- The size goes from ×0.6 to ×3, and the range is adjustable.
+- The size goes from ×0.6 to ×3 (a new project starts at ×1, or about ×2.4 on a phone held upright; the figure is the size on screen, larger in a vertical film), and the range is adjustable.
 - In vertical formats, labels are enlarged by themselves: ×1.5 in 9:16, ×1.2 in 4:5.
 - "Couleurs des étiquettes" chooses a kind of label, then its colour. Labels take the font and the panel of the style.
 - Keyframes hide or show them during the film: see [Edit on the timeline](#edit).
@@ -991,7 +991,7 @@ The mode sets how many settings are shown. It is chosen on first run, then in "R
 - The search (<kbd>Ctrl+K</kbd>) also finds hidden sections.
 - "Débutant" only has "Mon film", "Projet" and "Réglages": see [Make your first film](#first).
 
-<table class="wide"><thead><tr><th>Tab</th><th>"Confirmé" (intermediate)</th><th>"Expert" adds</th></tr></thead><tbody><tr><td>Trace</td><td>List of tracks, line, marker, "Prévoir la sortie", "Corriger les chiffres", track tools.</td><td>Advanced options and marker keyframes.</td></tr><tr><td>Carte</td><td>Terrain exaggeration, choice of imagery, water, forests, landmarks.</td><td>Date and detail of the pictures, terrain source, terrain clean-up.</td></tr><tr><td>Météo, Lumière</td><td>Weather of the outing, clouds, snow, sun, days and nights, colours.</td><td>Rain and haze, atmosphere, cloud shadows, night brightness.</td></tr><tr><td>Survol</td><td>Automatic film, motion, height, duration, distance, tilt, transitions.</td><td>Aim, lead, smoothings.</td></tr><tr><td>Objectif</td><td>Hidden.</td><td>The lens effects.</td></tr><tr><td>Habillage</td><td>Style, titles, 3D labels, counters, profile, minimap, weather, logo, text.</td><td>Forced colours and fonts, label keyframes, credits.</td></tr><tr><td>Timeline</td><td>Texts, media, music, shots, speed, play area.</td><td>Stages, keyframe tracks, marker.</td></tr><tr><td>Export</td><td>Platforms, proportions, resolution, frames per second, quality, several formats, poster.</td><td>Encoding, PNG sequence, overlay alone, direct writing.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Tab</th><th>"Confirmé" (intermediate)</th><th>"Expert" adds</th></tr></thead><tbody><tr><td>Trace</td><td>List of tracks, line, marker, "Prévoir la sortie", "Corriger les chiffres", track tools.</td><td>Advanced options and marker keyframes.</td></tr><tr><td>Carte</td><td>Terrain exaggeration, choice of imagery, water, forests, landmarks, 3D labels.</td><td>Date and detail of the pictures, terrain source, terrain clean-up, label keyframes.</td></tr><tr><td>Météo, Lumière</td><td>Weather of the outing, clouds, snow, sun, days and nights, colours.</td><td>Rain and haze, atmosphere, cloud shadows, night brightness.</td></tr><tr><td>Survol</td><td>Automatic film, motion, height, duration, distance, tilt, transitions.</td><td>Aim, lead, smoothings.</td></tr><tr><td>Objectif</td><td>Hidden.</td><td>The lens effects.</td></tr><tr><td>Habillage</td><td>Style, titles, counters, profile, minimap, weather, logo, text.</td><td>Forced colours and fonts, credits.</td></tr><tr><td>Timeline</td><td>Texts, media, music, shots, speed, play area.</td><td>Stages, keyframe tracks, marker.</td></tr><tr><td>Export</td><td>Platforms, proportions, resolution, frames per second, quality, several formats, poster.</td><td>Encoding, PNG sequence, overlay alone, direct writing.</td></tr></tbody></table>
 
 <a id="privacy"></a>
 ## Reference: data and licences
