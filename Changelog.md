@@ -1,0 +1,71 @@
+# Changelog
+
+Notable changes to OpenFlyover. The desktop installers of each version are on the
+[Releases](https://github.com/OpenFlyOver/openflyover/releases) page (`docs/installers.md`).
+
+## Unreleased
+
+- **"Recaler l'altitude sur le relief" in the track tools**: replaces the recorded elevation with the terrain's under
+  each point, with nothing to type. A track recorded with a wrong elevation (a ski descent drawn as a paraglider
+  flight) goes back on the ground and its ascent is computed again.
+- **The ground keeps its definition in a film exported on a phone**: the level of detail no longer moves back and
+  forth every few frames under the phone's memory limit.
+- **Delete removes the selected block without the focus on it**: the shell took the key before it reached the
+  timeline, like the other timeline shortcuts (K, J, L, I, O, X, copy, paste, duplicate).
+
+## 1.1.2 (December 2026)
+
+- **The terrain shows again on phones with the atmosphere on**: the haze computed the view ray from the far plane,
+  which phone GPUs turned into NaN, and the whole terrain was drawn black.
+
+## 1.1.1 (December 2026)
+
+- **New 3D bikes at real scale**: a road bike for « Cycliste », a touring bike for « Bikepacking » and « Vélo
+  électrique » (with its bags or battery). All four bikes are 1.75 m long, the size of the walkers. Models by
+  jamielynne69 and takeawalk (CC BY 4.0), credited in the film.
+- **Releases no longer wait for macOS**: the installers are published once Windows and Linux are built.
+
+## 1.1.0 (December 2026)
+
+- **A first film with no decision**: a track gets a Standard film (1 min) that plays by itself; Short, Standard and Long
+  (30 s, 1 min, 1 min 30) are the automatic films. The express path replaces Beginner mode, with a "Customize" button
+  that opens the editor on the same film. "Share" at the end of an export, in browsers that can share files.
+- **New films start level**, from a high drone, with few landmarks, and look at the relief from the side. A photo taken
+  along the track is placed there when added. Automatic stops are off by default.
+- **A clearer interface**: one word per notion, help texts on one line in the five languages, a search for a setting
+  on the rail, the guided tour on demand, the track style in three groups. A failed export offers "Retry".
+- **Failures recover on their own**: weather and OpenStreetMap requests are retried, a crash stays in its part of
+  the screen, a chunk that no longer loads offers "Reload", a track file over 64 MB is refused with a clear message.
+- **Quick draft** under "Export video": the whole film in 360p, kept out of the history.
+- **Track files opened from the file explorer** open in the desktop app.
+- **Presets in a file**: export and import them from one device to another.
+- **Imagery colours**: brightness, contrast, saturation, temperature, tint and greenery for the aerial and satellite
+  images only; finer sliders centred on 0; tint, vibrance, shadows and highlights in the film grading. IGN imagery
+  starts with colours closer to Esri.
+- **Flat water**, and the **contour lines are removed** (old projects open without them).
+- **A new README**, with a banner and an animated preview.
+
+## 1.0.0 (December 2026)
+
+The first stable version of OpenFlyover: the track of an outing turned into a 3D flyover film, over the real terrain,
+with open data, in the browser or as a desktop application for Windows, macOS and Linux.
+
+- **Import** GPX, FIT, IGC and KML files, several tracks at once, Strava activities, or a route drawn on the map along
+  the paths. Heart rate, cadence, power and temperature are used when the file has them.
+- **Fly over the terrain**: the open aerial photos of the country of the track (IGN in France, national sources
+  elsewhere, Sentinel-2 by EOX as a satellite view), six camera styles, opening and closing shots, a dive from the whole
+  globe, stops, 360° panoramas and speed sections.
+- **Edit on a timeline**: shots, stops, nights, texts, photos and videos on their own lanes, keyframes on the camera and
+  on every setting with a slider, a magnet and alignment guides.
+- **Set the light and the weather**: the sun at the real time of the outing, terrain shadows, the historical weather of
+  the day (or the forecast) with clouds and their shadows, a starry sky at night.
+- **Add landmarks and an overlay**: summits, passes, huts and lakes from OpenStreetMap; titles, counters, a profile, a
+  mini-map and day cards in several styles, dragged and resized on the preview, within the safe areas of each platform.
+- **Add music**, mixed into the exported video.
+- **Export** MP4 or WebM in 16:9, 9:16, 1:1, 4:5 or 21:9, from 720p to 4K, or a PNG or JPEG still image; an export that
+  stalls is resumed from the frames already kept.
+- **Print a poster** of the outing in A4, A3 or square.
+- **Work offline** once the tiles of a track are downloaded.
+- **Race ghosts, chain stages**: several tracks replayed together, or flown one after the other.
+- **Five languages**: French, English, Spanish, Italian and German, for the interface and the texts of the films.
+- No account, no API key, no server: your files stay on your device.
