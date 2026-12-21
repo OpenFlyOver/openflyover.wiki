@@ -17,7 +17,7 @@ The "Débutant" (beginner) mode goes from the track to the video with a single t
 
 1. Open OpenFlyover. At the question "Combien de réglages voulez-vous voir ?", choose "Débutant", then "Continuer".
 2. Drop a track file into the window, or click "Choisir un fichier" (choose a file). No file: "Essayer avec l'exemple" (try the example).
-3. Watch the film: the "Standard 1 min" template is applied and playback starts.
+3. Watch the film: the "Standard 1 min" template is applied. Start playback when you want.
 4. Adjust the film in the "Mon film" tab.
 5. Click "Exporter", then "Exporter la vidéo".
 6. Click "Partager" (share) to send the video to another app, where the browser can share a file.
