@@ -375,7 +375,7 @@ The "Carte" (map) tab chooses the pictures laid on the terrain and what comes on
 3. Under "Dans le film" (in the film), change its name, its colour or "Tirets" (dashes). An empty name shows no label.
 
 - "Chercher une limite" finds one by its name. "Importer un fichier" reads one from a GeoJSON, GPX or KML file.
-- The film keeps the part within 20 km of the track, simplified. It holds 8 boundaries at most.
+- The film keeps the part within 20 km of the track, simplified: that is the relief of the film, left clear on the map. A boundary therefore stops at the edge of that zone. It holds 8 boundaries at most.
 - The boundaries are saved in the project: the film shows them offline too.
 
 ### Records
