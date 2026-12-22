@@ -761,7 +761,8 @@ A project gathers the tracks, the photos, the videos, the music and every settin
 - With no name, the project takes that of the first track. Old `.json` projects still open.
 - "Mes projets" shows a thumbnail of the 3D view and reopens a project in one click.
 - "Renommer" and "Supprimer définitivement" are there.
-- On start-up, the project you left comes back, with the message "Projet … rouvert".
+- On start-up, the home screen shows your latest projects: click one to reopen it.
+- A project opens in one tab or window at a time.
 - "Mes projets", in the logo menu, goes back to the home screen.
 - The kept project is saved first and appears under "Récents".
 - If your changes are saved nowhere, you are asked: "Enregistrer", "Fermer sans enregistrer" (close without saving) or "Annuler".
