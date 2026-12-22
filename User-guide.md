@@ -43,14 +43,14 @@ The screen reads like a video editor: settings on the left, the picture in the m
 
 *The tabs on the left, the 3D view framed to the video format, the timeline below.*
 
-<table class="wide"><thead><tr><th>Area</th><th>What you find there</th></tr></thead><tbody><tr><td>Top bar</td><td>The project name, undo and redo, "Ouvrir" (open), "Enregistrer" (save), the output format, "Exporter".</td></tr><tr><td>Logo</td><td>The "Menu OpenFlyover": "Mes projets", "Nouveautés" (what's new), "Guide d'utilisation", "Raccourcis clavier" (shortcuts), "Revoir la visite guidée", "À propos et mises à jour" (about and updates).</td></tr><tr><td>Left column</td><td>Five families of tabs: "Trace" (track), "Scène" (Carte, Météo, Lumière), "Caméra" (Survol, Objectif), "Habillage" (overlay), "Projet".</td></tr><tr><td>Foot of the column</td><td>The magnifying glass searches a setting. The gear opens "Réglages". The last button folds the panel.</td></tr><tr><td>Status bar</td><td>The loading of the map and of the layers, the failures, the credits of the sources.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Area</th><th>What you find there</th></tr></thead><tbody><tr><td>Top bar</td><td>The project name, undo and redo, "Ouvrir" (open), "Enregistrer" (save), the format, "Exporter".</td></tr><tr><td>Logo</td><td>The "Menu OpenFlyover": "Mes projets", "Nouveautés" (what's new), "Guide d'utilisation", "Raccourcis clavier" (shortcuts), "Revoir la visite guidée", "À propos et mises à jour" (about and updates).</td></tr><tr><td>Left column</td><td>Five families of tabs: "Trace" (track), "Scène" (Carte, Météo, Lumière), "Caméra" (Survol, Objectif), "Habillage" (overlay), "Projet".</td></tr><tr><td>Foot of the column</td><td>The magnifying glass searches a setting. The gear opens "Réglages". The last button folds the panel.</td></tr><tr><td>Status bar</td><td>The loading of the map and of the layers, the failures, the credits of the sources.</td></tr></tbody></table>
 
 - A dot on the logo marks unread news. A dot on the save icon marks unsaved changes.
 - Messages appear at the bottom of the view. An error stays until you close it.
 
 ### Find a setting
 
-1. Click the magnifying glass at the bottom of the tab column, or press <kbd>Ctrl+K</kbd>.
+1. Click the magnifying glass at the bottom of the tab column, or press <kbd>Ctrl+K</kbd>. On a phone: "Plus d'actions" (⋯), "Rechercher un réglage".
 2. Type the name of the setting or of the section.
 3. Choose a result: the section opens. If the mode was hiding it, the mode that shows it is turned on and a message says so.
 
@@ -217,7 +217,7 @@ The 3D view is handled with the mouse and the film plays from the timeline.
 - While paused, you orbit freely around the marker.
 - "Revenir à la vue du film" (the clapperboard) puts the camera back where the film places it.
 - The button appears once you have turned the view while paused.
-- "Capturer cette image" (the picture icon) saves the preview at the size of the output format, with the overlay. Absent in the "Libre" format.
+- "Capturer cette image" (the picture icon) saves the preview at the size of the format, with the overlay. Absent in the "Libre" format.
 - The dashed button, or <kbd>G</kbd>, shows the [safe zones](#format).
 
 <a id="autofilm"></a>
@@ -291,6 +291,7 @@ Two questions set the flyover camera: its motion and its height.
 
 - The film shows this view at this point of the track.
 - It gets there in about 3 seconds and glides from one keyframe to the next.
+- "Interpolation", in the panel of a keyframe, picks the way to the next keyframe: "Lissage" (easy ease), "Linéaire" (linear, no pause at the keyframe), "Lissage à l’éloignement" (ease out), "Lissage à l’approche" (ease in) or "Maintien" (hold). A "Maintien" keyframe is a square ■ on the timeline. On the last keyframe, this choice is greyed out.
 - Playhead on a keyframe: moving the view rewrites the keyframe, and ◇ deletes it.
 - ◀ and ▶, or <kbd>Alt+←</kbd> and <kbd>Alt+→</kbd>, go from one keyframe to another. Drag a ◆ to move it.
 - "Cadrer la caméra pendant cet élément", in the panel of a text or a photo, places a keyframe for its duration.
@@ -309,7 +310,7 @@ Two questions set the flyover camera: its motion and its height.
 
 - The "Ouverture" panel holds the opening title and the camera shot.
 - The "Clôture" panel holds the closing card and the closing shot.
-- "Régler", in "Survol" › "Durée et rythme", opens the same panel.
+- "Modifier", in "Survol" › "Durée et rythme", opens the same panel.
 
 ### Add lens effects
 
@@ -366,6 +367,16 @@ The "Carte" (map) tab chooses the pictures laid on the terrain and what comes on
 - "Régler" opens the landmark. <kbd>M</kbd> hides it and goes to the next.
 - "Masquer" hides a landmark at each click, or shows a hidden one again.
 - "Choisir une zone": draw a rectangle on the map or drag on the profile, then "Masquer" or "Afficher".
+
+### Draw a boundary on the relief
+
+1. Click "Limites sur le relief" (boundaries on the relief). The window of the map opens on the "Limites" tab.
+2. Click a boundary, on the map or in the list: country, region, department, park or protected area.
+3. Under "Dans le film" (in the film), change its name, its colour or "Tirets" (dashes). An empty name shows no label.
+
+- "Chercher une limite" finds one by its name. "Importer un fichier" reads one from a GeoJSON, GPX or KML file.
+- The film keeps the part within 20 km of the track, simplified. It holds 8 boundaries at most.
+- The boundaries are saved in the project: the film shows them offline too.
 
 ### Records
 
@@ -439,7 +450,7 @@ The "Trace" tab sets how the line is drawn ("Style de la trace") and what travel
 1. Open the "Trace" tab.
 2. In "Style de la trace", set "Ligne", then "Halo".
 3. In "Marqueur", choose the "Forme" (shape): a ball, a figure or your photo in a circle.
-4. Open "Plus d'options" for the badge, the text and the figure shown.
+4. Open "Plus d'options" for the text and the figure shown.
 
 ### Line options
 
@@ -456,7 +467,7 @@ The "Trace" tab sets how the line is drawn ("Style de la trace") and what travel
 
 <details><summary>Show the details (11 rows)</summary>
 
-<table class="wide"><thead><tr><th>Setting</th><th>What it changes</th></tr></thead><tbody><tr><td>"Style", "Couleur"</td><td>For the ball: Disque, Halo or Pulsation, and a free colour or "Celle de la trace" (that of the track).</td></tr><tr><td>Figure</td><td>"Selon l'activité" (by activity) by default, or hiker, runner, cyclist, skier, paraglider, trail runner, e-bike, ski touring, swimmer, kayak, rider…</td></tr><tr><td>"Couleur du badge"</td><td>The colour of the badge of the figure, and that of its rim.</td></tr><tr><td>"Modèle 3D"</td><td>A 3D character instead of the badge. Bikes appear with no rider.</td></tr><tr><td>"Animer la figurine (pas et balancement)"</td><td>The figure walks in step with the marker and stops with it.</td></tr><tr><td>"Taille du marqueur"</td><td>Its size. The marker has a real size: small from afar, it grows as the camera comes down.</td></tr><tr><td>"Tige et ombre au sol"</td><td>Stands the marker on a stem, its shadow on the ground.</td></tr><tr><td>"Badge"</td><td>Rond, Épingle, Carré arrondi or Silhouette.</td></tr><tr><td>"Texte sous le marqueur"</td><td>None, the name of the track or a free text.</td></tr><tr><td>"Donnée au-dessus du marqueur"</td><td>One value of the counters as a large figure: elevation, slope, speed, heart rate, time…</td></tr><tr><td>"Couleur d'accent de la voile"</td><td>With the 3D paraglider: the colour of the tips of the wing.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Setting</th><th>What it changes</th></tr></thead><tbody><tr><td>"Style", "Couleur"</td><td>For the ball: Disque, Halo or Pulsation, and a free colour or "Celle de la trace" (that of the track).</td></tr><tr><td>Figure</td><td>"Selon l'activité" (by activity) by default, or hiker, runner, cyclist, skier, paraglider, trail runner, e-bike, ski touring, swimmer, kayak, rider…</td></tr><tr><td>"Couleur du badge"</td><td>The colour of the badge of the figure, and that of its rim.</td></tr><tr><td>"Modèle 3D"</td><td>A 3D character instead of the badge. Bikes appear with no rider.</td></tr><tr><td>"Animer la figurine (pas et balancement)"</td><td>The figure walks in step with the marker and stops with it.</td></tr><tr><td>"Taille du marqueur"</td><td>Its size. The marker has a real size: small from afar, it grows as the camera comes down.</td></tr><tr><td>"Tige et ombre au sol"</td><td>Stands the marker on a stem, its shadow on the ground.</td></tr><tr><td>"Badge"</td><td>Rond, Épingle, Carré arrondi or Silhouette. Next to its colours, in "Expert" mode.</td></tr><tr><td>"Texte sous le marqueur"</td><td>None, the name of the track or a free text.</td></tr><tr><td>"Donnée au-dessus du marqueur"</td><td>One value of the counters as a large figure: elevation, slope, speed, heart rate, time…</td></tr><tr><td>"Couleur d'accent de la voile"</td><td>With the 3D paraglider: the colour of the tips of the wing.</td></tr></tbody></table>
 
 </details>
 
@@ -467,6 +478,7 @@ The "Trace" tab sets how the line is drawn ("Style de la trace") and what travel
 3. Choose in the inspector the shape, the figure or a picture, and if needed its colours and its size.
 
 - "Un marqueur par jour" or "Un marqueur par étape" places a keyframe at each junction.
+- "Transition", in the panel of the keyframe, picks how the look changes: "Fondu enchaîné" (cross dissolve) or "Coupe franche" (hard cut, at once).
 - The keyframes are on the "Marqueur" track. ◀ and ▶ go from one to another. Drag to move, <kbd>Del</kbd> to delete.
 
 <a id="edit"></a>
@@ -494,14 +506,14 @@ The timeline carries the shots, the stops, the texts, the media and the music of
 2. Click the "+" of the "Plans" track: a stop at the marker, or at a highlight.
 3. Set in the inspector its duration and the "Caméra pendant l'arrêt" (camera during the stop).
 
-<details><summary>Show the details (5 rows)</summary>
+<details><summary>Show the details (7 rows)</summary>
 
-<table class="wide"><thead><tr><th>Setting</th><th>What it changes</th></tr></thead><tbody><tr><td>"Caméra pendant l'arrêt"</td><td>"Comme le film" (like the film), "Tour lent" (slow turn), "Vue large" (wide view), "Fixe" (still) or "Panorama 360°".</td></tr><tr><td>"Panorama 360°"</td><td>A full turn that shows the labels of the landmarks displayed. Allow 10 seconds or more.</td></tr><tr><td>"Inclinaison"</td><td>From −40° to +40°: lowers or raises the camera during the stop.</td></tr><tr><td>"Arrêts automatiques"</td><td>In "Options du film". Unticked by default. Stops at passes, summits and records, at most one per 15 s of film.</td></tr><tr><td>"Aussi aux lieux traversés"</td><td>Unticked by default. Adds villages, huts, lakes, waterfalls and viewpoints. Passes and summits come first.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Setting</th><th>What it changes</th></tr></thead><tbody><tr><td>"Caméra pendant l'arrêt"</td><td>"Comme le film" (like the film), "Tour lent" (slow turn), "Vue large" (wide view), "Fixe" (still), "Panorama 360°" or "Vue du sommet" (view from the summit).</td></tr><tr><td>"Panorama 360°"</td><td>A full turn that shows the labels of the landmarks displayed. Allow 10 seconds or more.</td></tr><tr><td>"Vue du sommet"</td><td>The camera comes down above the point, looks around the horizon, then resumes the flight. The summits in view are named, up to 40 km away, when "Repères" is on. The stop is lengthened to 30 seconds.</td></tr><tr><td>"Tour d'horizon"</td><td>For "Vue du sommet": "Tour complet" (full turn), or "Demi-tour" (half turn) centred on the direction of travel.</td></tr><tr><td>"Inclinaison"</td><td>From −40° to +40°: lowers or raises the camera during the stop. Not for "Vue du sommet", which looks at the horizon.</td></tr><tr><td>"Arrêts automatiques"</td><td>In "Options du film". Unticked by default. Stops at passes, summits and records, at most one per 15 s of film.</td></tr><tr><td>"Aussi aux lieux traversés"</td><td>Unticked by default. Adds villages, huts, lakes, waterfalls and viewpoints. Passes and summits come first.</td></tr></tbody></table>
 
 </details>
 
 - Automatic stops are chosen among the [landmarks displayed](#landmarks). Two close landmarks make a single stop.
-- Turning them on replaces the stops you made by hand. A message says how many, and <kbd>Ctrl+Z</kbd> brings them back.
+- Turning them on replaces the stops you made by hand. A message says how many, and its "Annuler" (undo) button brings them back.
 - Your first change to an automatic stop freezes them. An automatic film does not touch these two boxes.
 
 ### Speed up or slow down a stretch
@@ -519,7 +531,7 @@ The timeline carries the shots, the stops, the texts, the media and the music of
 
 </details>
 
-- The play area is not saved in the project and does not change the export. Drag its ends to move it.
+- The play area is not saved in the project. It changes the export only when you pick "Zone de lecture" under "Étendue", at the top of the export panel: "Exporter l’extrait", in the bar of the timeline and in its "⋯" menu, leads there. Drag its ends to move it.
 - Texts, photos and videos that are not attached keep their place on the route when the speed, a stop or the duration change.
 
 ### Vary a setting during the film
@@ -533,11 +545,11 @@ In "Expert" mode, keyframes ◆ vary a setting along the track.
 
 <details><summary>Show the details (5 rows)</summary>
 
-<table class="wide"><thead><tr><th>Track</th><th>What varies</th><th>Where ◀ ◇ ▶ are</th></tr></thead><tbody><tr><td>"Vitesse"</td><td>The speed of the marker.</td><td>Header of the "Vitesse" track.</td></tr><tr><td>"Exposition", "Soleil"</td><td>The exposure, the time of the sun.</td><td>"Lumière" tab.</td></tr><tr><td>"Saturation", "Contraste", "Température", "Vignettage", "Vibrance", "Teinte", "Ombres", "Hautes lumières"</td><td>The colours.</td><td>"Lumière" › "Couleurs".</td></tr><tr><td>"Étiquettes"</td><td>The opacity of the 3D labels.</td><td>"Carte" › "Étiquettes 3D".</td></tr><tr><td>"Météo"</td><td>The share of weather visible, from 0 to 100%: sky, clouds in "Météo" mode, weather panel.</td><td>"Météo", under "Météo de la sortie".</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Track</th><th>What varies</th><th>Where ◀ ◇ ▶ are</th></tr></thead><tbody><tr><td>"Vitesse"</td><td>The speed of the marker.</td><td>Header of the "Vitesse" track; ◇ alone, next to the "+", while it is empty.</td></tr><tr><td>"Exposition", "Soleil"</td><td>The exposure, the time of the sun.</td><td>"Lumière" tab.</td></tr><tr><td>"Saturation", "Contraste", "Température", "Vignettage", "Vibrance", "Teinte", "Ombres", "Hautes lumières"</td><td>The colours.</td><td>"Lumière" › "Couleurs".</td></tr><tr><td>"Étiquettes"</td><td>The opacity of the 3D labels.</td><td>"Carte" › "Étiquettes 3D".</td></tr><tr><td>"Météo"</td><td>The share of weather visible, from 0 to 100%: sky, clouds in "Météo" mode, weather panel.</td><td>"Météo", under "Météo de la sortie".</td></tr></tbody></table>
 
 </details>
 
-- The value glides from one keyframe to the next.
+- The value glides from one keyframe to the next. "Vers l’image clé suivante" (to the next keyframe), in the panel of a keyframe, picks how, as for the [camera](#camera).
 - It holds before the first and after the last, and does not move during a stop.
 - Once a setting has a keyframe, its slider writes into the keyframe at the playhead.
 - ◇ on a keyframe deletes it, and so does <kbd>Del</kbd>. The track disappears with its last keyframe.
@@ -642,7 +654,7 @@ The 3D view is framed like the video: what you see is what you export.
 
 - Safe zones never appear in the export.
 - "Marges de sécurité" is ticked for you when you choose a platform. In vertical formats, the credits of the sources move to the edge.
-- On a phone, the format is chosen with the button placed after the project name, or in the export drawer.
+- On a phone held upright, the format is chosen in "Plus d'actions" (⋯), at the top of the screen, or in the export drawer.
 
 <a id="export"></a>
 ## Export and share
@@ -654,7 +666,7 @@ The export drawer makes a video, a picture, a poster or several files at once.
 *The export drawer: format, resolution, estimated duration and size.*
 
 1. Click "Exporter" (<kbd>Ctrl+E</kbd>): the drawer opens on the right.
-2. Choose a platform under "Pour une plateforme", or set "Proportions", "Résolution" and "Images par seconde" (frames per second).
+2. Choose a platform under "Pour une plateforme", or set "Format", "Résolution" and "Images par seconde" (frames per second).
 3. Read the summary: duration, frames, codec, estimated size.
 4. Click "Exporter la vidéo". In Chrome, Edge and the desktop app, first choose where to save.
 5. Wait for the end: the panel says "Enregistrée dans…" (saved in). Elsewhere, the file is downloaded at the end.
@@ -668,7 +680,7 @@ The export drawer makes a video, a picture, a poster or several files at once.
 
 <details><summary>Show the details (12 rows)</summary>
 
-<table class="wide"><thead><tr><th>Setting</th><th>What it changes</th></tr></thead><tbody><tr><td>"Pour une plateforme"</td><td>YouTube 4K, YouTube HD, Reels / TikTok / Shorts, Instagram / Facebook, Square: proportions, size, frame rate, codec and margins.</td></tr><tr><td>"Résolution"</td><td>From 720p to 4K.</td></tr><tr><td>"Images par seconde"</td><td>24, 30 or 60.</td></tr><tr><td>"Qualité de rendu" (render quality)</td><td>"Standard", "Haute" or "Maximale": how fine the clouds and the motion blur are, and the bitrate.</td></tr><tr><td>"Débit vidéo" (bitrate)</td><td>"Selon la qualité" (from the quality), or "Manuel" from 1 to 80 Mbit/s.</td></tr><tr><td>"Codec et conteneur"</td><td>H.264, HEVC, VP9, AV1: only those the device can encode. "Automatique" takes H.264 first.</td></tr><tr><td>"Images clés" (keyframes)</td><td>One every 0.5 to 10 s.</td></tr><tr><td>"Son" (sound)</td><td>From 96 to 320 kbit/s.</td></tr><tr><td>"Normaliser le volume"</td><td>Sets the loudness to −14 LUFS (web), −16 or −23 LUFS (television), never above −1 dB peak.</td></tr><tr><td>"Modèle du nom de fichier"</td><td>For example <code>{project}-{format}-{resolution}</code>. Variables: <code>{project}</code>, <code>{track}</code>, <code>{format}</code>, <code>{resolution}</code>, <code>{fps}</code>, <code>{date}</code>.</td></tr><tr><td>"Copier les crédits"</td><td>Copies the credits and their links, to paste into the description of the video.</td></tr><tr><td>"Brouillon rapide" (quick draft)</td><td>The whole film at 360p, 15 frames per second and "Standard" quality, ready fast, to check the framing, the pacing and the texts. File "… brouillon"; your settings do not change.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Setting</th><th>What it changes</th></tr></thead><tbody><tr><td>"Pour une plateforme"</td><td>YouTube 4K, YouTube HD, Reels / TikTok / Shorts, Instagram / Facebook, Square: format, size, frame rate, codec and margins.</td></tr><tr><td>"Résolution"</td><td>From 720p to 4K.</td></tr><tr><td>"Images par seconde"</td><td>24, 30 or 60.</td></tr><tr><td>"Qualité de rendu" (render quality)</td><td>"Standard", "Haute" or "Maximale": how fine the clouds and the motion blur are, and the bitrate.</td></tr><tr><td>"Débit vidéo" (bitrate)</td><td>"Selon la qualité" (from the quality), or "Manuel" from 1 to 80 Mbit/s.</td></tr><tr><td>"Codec et conteneur"</td><td>H.264, HEVC, VP9, AV1: only those the device can encode. "Automatique" takes H.264 first.</td></tr><tr><td>"Intervalle d'images clés (codec)" (keyframe interval)</td><td>One every 0.5 to 10 s, in the video file. Not related to the keyframes of the timeline.</td></tr><tr><td>"Son" (sound)</td><td>From 96 to 320 kbit/s.</td></tr><tr><td>"Normaliser le volume"</td><td>Sets the loudness to −14 LUFS (web), −16 or −23 LUFS (television), never above −1 dB peak.</td></tr><tr><td>"Modèle du nom de fichier"</td><td>For example <code>{project}-{format}-{resolution}</code>. Variables: <code>{project}</code>, <code>{track}</code>, <code>{format}</code>, <code>{resolution}</code>, <code>{fps}</code>, <code>{date}</code>.</td></tr><tr><td>"Copier les crédits"</td><td>Copies the credits and their links, to paste into the description of the video.</td></tr><tr><td>"Étendue" (range)</td><td>"Film entier" (whole film), or "Zone de lecture" (play area) once an area is set on the timeline (<kbd>I</kbd> and <kbd>O</kbd>, or "Début ici" and "Fin ici" in the "⋯" menu). The area gives an extract, with the sound that goes with it, without the still frames at the start and at the end. The choice also applies to "Plusieurs formats" and "File d'exports" (the export queue). File "… extrait".</td></tr><tr><td>"Brouillon rapide" (quick draft)</td><td>The whole film at 360p, 15 frames per second and "Standard" quality, ready fast, to check the framing, the pacing and the texts. File "… brouillon"; your settings do not change.</td></tr></tbody></table>
 
 </details>
 
@@ -805,15 +817,16 @@ The website installs like an app: full screen, no browser bar, and it starts wit
 
 ### Layout
 
-<details><summary>Show the details (6 rows)</summary>
+<details><summary>Show the details (8 rows)</summary>
 
-<table class="wide"><thead><tr><th>Area</th><th>On a phone held upright</th></tr></thead><tbody><tr><td>3D view</td><td>Always at the top. The button at its bottom left makes it full screen, "✕" leaves. Turning the phone during playback does the same.</td></tr><tr><td>Playback row</td><td>Play, time, "Images clés", "Ajouter" and "⋯" ("Options du film": playback speed, sound, snapping).</td></tr><tr><td>Timeline</td><td>The playhead stays in the middle. Drag the tracks under it. Pinch to zoom.</td></tr><tr><td>Tapped block</td><td>The tab bar offers "Modifier" (edit), "Couper" (split), "Dupliquer", "Supprimer" and "Terminé" (done).</td></tr><tr><td>Tabs</td><td>Settings open in a half-height panel, over the timeline. "✓" or a swipe down closes it.</td></tr><tr><td>Top bar</td><td>Project name, "Annuler", "Rétablir", format, "Plus d'actions" (⋯) with "Ouvrir…" and "Enregistrer", "Exporter".</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Area</th><th>On a phone held upright</th></tr></thead><tbody><tr><td>3D view</td><td>Always at the top. In the column of buttons on the right, "Plein écran" shows it on the whole screen, "✕" leaves. "Outils de la vue" (view tools) holds "Zones de sécurité" (safe zones) and "Capturer cette image" (capture this image). Turning the phone during playback does the same.</td></tr><tr><td>Playback row</td><td>Play, time, "Images clés", "Ajouter" and "⋯" ("Options du film").</td></tr><tr><td>"Options du film"</td><td>Playback speed, sound (when there is some), snapping, "Zone de lecture" (work area: "Début ici", "Fin ici", "Exporter l'extrait", "Retirer") and "Arrêts automatiques" (automatic stops).</td></tr><tr><td>Timeline</td><td>The playhead stays in the middle. Drag the tracks under it. Pinch to zoom.</td></tr><tr><td>Tapped block</td><td>The tab bar offers "Modifier" (edit), "Couper" (split), "Dupliquer", "Supprimer" and "Terminé" (done).</td></tr><tr><td>Tabs</td><td>Settings open in a half-height panel, over the timeline. "Terminé" (done) or a swipe down closes it, "Agrandir" (the arrow) gives it the whole height.</td></tr><tr><td>Top bar</td><td>Project name, "Annuler", "Rétablir", "Plus d'actions" (⋯) and "Exporter".</td></tr><tr><td>"Plus d'actions"</td><td>The entries of the OpenFlyover menu, then "Format de sortie" (output format), "Rechercher un réglage" (search settings), "Ouvrir…" and "Enregistrer".</td></tr></tbody></table>
 
 </details>
 
-- The logo is not in the bar: the entries of the OpenFlyover menu are at the top of "Plus d'actions".
+- The logo is not in the bar: the entries of the OpenFlyover menu are at the top of "Plus d'actions", without "Raccourcis clavier".
+- The panels are always dark: the choice of the theme is not offered there.
 - The language is chosen in "Réglages".
-- Phone held sideways: tabs stay on the left, the panel opens beside them, and "Déplier les pistes" opens the timeline over the view.
+- Phone held sideways: tabs stay on the left, the panel opens beside them, the format has its button in the top bar, and "Déplier les pistes" opens the timeline over the view.
 - Tablet: tabs on the left, panel and export drawer over the view, timeline open below.
 
 ### Gestures in the 3D view
@@ -860,11 +873,10 @@ The "Réglages" tab gathers the preferences of the app. They apply to this devic
 
 <details><summary>Show the details (6 rows)</summary>
 
-<table class="wide"><thead><tr><th>Section</th><th>Settings</th></tr></thead><tbody><tr><td>"Apparence"</td><td>"Thème": "Clair" (light), "Sombre" (dark) or "Système". Accent colour. Colour of the bar and the rail. "Rétablir l'apparence par défaut".</td></tr><tr><td>"Langue"</td><td>The language of the interface and of the texts drawn into films.</td></tr><tr><td>"Mode de l'interface"</td><td>"Débutant", "Confirmé" or "Expert": see <a href="#modes">The three modes</a>.</td></tr><tr><td>"Timeline"</td><td>"Afficher l'heure enregistrée" (recorded time), "Timecode à l'image" (frame timecode), and what the snapping catches.</td></tr><tr><td>"Aperçu 3D"</td><td>"Qualité de l'aperçu" (preview quality): "Auto", "Légère" (light) or "Complète" (full).</td></tr><tr><td>"Diagnostic"</td><td>"Afficher le rapport", "Mesurer le coût des couches", "Export de test sans encodage".</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Section</th><th>Settings</th></tr></thead><tbody><tr><td>"Apparence"</td><td>"Thème": "Clair" (light), "Sombre" (dark) or "Système" (except on a phone, always dark). Accent colour. Colour of the bar and the rail. "Rétablir l'apparence par défaut".</td></tr><tr><td>"Langue"</td><td>The language of the interface and of the texts drawn into films.</td></tr><tr><td>"Mode de l'interface"</td><td>"Débutant", "Confirmé" or "Expert": see <a href="#modes">The three modes</a>.</td></tr><tr><td>"Timeline"</td><td>"Afficher l'heure enregistrée" (recorded time, except on a phone held upright), "Timecode à l'image" (frame timecode), and what the snapping catches.</td></tr><tr><td>"Aperçu 3D"</td><td>"Qualité de l'aperçu" (preview quality): "Auto", "Légère" (light) or "Complète" (full).</td></tr><tr><td>"Diagnostic"</td><td>"Afficher le rapport", "Mesurer le coût des couches", "Export de test sans encodage".</td></tr></tbody></table>
 
 </details>
 
-- "Réglages" also chooses the layers the status bar names and the performance figures "À propos" shows.
 - The diagnostic report describes the device, the settings and the last export.
 - It holds no position, nor any track, place or project name.
 - "Mesurer le coût des couches" renders a few frames without each layer and shows the time saved. The project is not changed.
@@ -975,7 +987,7 @@ Attach the report of "Réglages" › "Diagnostic" to a bug report.
 
 The same list opens in the app with <kbd>?</kbd>, or from the logo menu. On a Mac, <kbd>Cmd</kbd> replaces <kbd>Ctrl</kbd>. Shortcuts are inactive while you type a text.
 
-<table class="wide"><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Ctrl+K</kbd></td><td>Search a setting.</td></tr><tr><td><kbd>Space</kbd> or <kbd>K</kbd></td><td>Play or pause.</td></tr><tr><td><kbd>←</kbd><kbd>→</kbd></td><td>Step back or forward one second. With a block selected: nudge it by one second, a tenth with <kbd>Shift</kbd>.</td></tr><tr><td><kbd>Shift+←</kbd><kbd>Shift+→</kbd></td><td>Step back or forward five seconds.</td></tr><tr><td><kbd>J</kbd><kbd>L</kbd></td><td>Step back or forward one frame, ten with <kbd>Shift</kbd>.</td></tr><tr><td><kbd>Home</kbd><kbd>End</kbd></td><td>Go to the start or the end of the film.</td></tr><tr><td><kbd>Alt+←</kbd><kbd>Alt+→</kbd></td><td>Previous or next keyframe.</td></tr><tr><td><kbd>I</kbd>, <kbd>O</kbd>, <kbd>Shift+X</kbd></td><td>Set the start, the end of the play area, remove it.</td></tr><tr><td><kbd>Z</kbd></td><td>Zoom the timeline on the selection, the play area or the whole film.</td></tr><tr><td><kbd>Ctrl</kbd> + wheel</td><td>Zoom the timeline. The wheel alone scrolls a zoomed timeline.</td></tr><tr><td><kbd>S</kbd>, <kbd>T</kbd></td><td>Add a stop at the marker, a text at the playhead.</td></tr><tr><td><kbd>Del</kbd>, <kbd>Shift+Del</kbd></td><td>Delete the selected blocks or keyframes; delete them and close the gap.</td></tr><tr><td><kbd>Ctrl+C</kbd>, <kbd>Ctrl+V</kbd></td><td>Copy the selected texts, photos and music; paste them at the playhead.</td></tr><tr><td><kbd>Ctrl+D</kbd>, <kbd>X</kbd></td><td>Duplicate the selected text or photo; split it at the playhead. A video or a music cannot be split.</td></tr><tr><td><kbd>Ctrl</kbd> + click</td><td>Add a block or a keyframe to the selection, or remove it.</td></tr><tr><td><kbd>Ctrl</kbd> + drag on a track</td><td>Select the keyframes inside the rectangle.</td></tr><tr><td><kbd>Alt</kbd> + drag</td><td>Invert the snapping, on the timeline and on the preview.</td></tr><tr><td><kbd>Alt</kbd><kbd>↑</kbd><kbd>↓</kbd></td><td>Move a track in the list.</td></tr><tr><td><kbd>M</kbd></td><td>In the landmark window: hide the landmark and go to the next.</td></tr><tr><td><kbd>Ctrl+Z</kbd>, <kbd>Ctrl+Shift+Z</kbd> or <kbd>Ctrl+Y</kbd></td><td>Undo, redo.</td></tr><tr><td><kbd>Ctrl+O</kbd>, <kbd>Ctrl+S</kbd>, <kbd>Ctrl+Shift+S</kbd></td><td>Open, save, save as.</td></tr><tr><td><kbd>Ctrl+E</kbd></td><td>Open or close the export drawer.</td></tr><tr><td><kbd>F</kbd>, <kbd>G</kbd></td><td>Reframe the view on the track; show the safe zones.</td></tr><tr><td><kbd>[</kbd></td><td>Fold or unfold the panel.</td></tr><tr><td><kbd>?</kbd></td><td>Show the shortcuts.</td></tr><tr><td><kbd>Esc</kbd></td><td>Close the dialog, then the export drawer, then the selection.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Ctrl+K</kbd></td><td>Search a setting.</td></tr><tr><td><kbd>Space</kbd> or <kbd>K</kbd></td><td>Play or pause.</td></tr><tr><td><kbd>←</kbd><kbd>→</kbd></td><td>Step back or forward one second. With a block selected: nudge it by one second, a tenth with <kbd>Shift</kbd>.</td></tr><tr><td><kbd>Shift+←</kbd><kbd>Shift+→</kbd></td><td>Step back or forward five seconds.</td></tr><tr><td><kbd>J</kbd><kbd>L</kbd></td><td>Step back or forward one frame, ten with <kbd>Shift</kbd>.</td></tr><tr><td><kbd>Home</kbd><kbd>End</kbd></td><td>Go to the start or the end of the film.</td></tr><tr><td><kbd>Alt+←</kbd><kbd>Alt+→</kbd></td><td>Previous or next keyframe.</td></tr><tr><td><kbd>I</kbd>, <kbd>O</kbd>, <kbd>Shift+X</kbd></td><td>Set the start, the end of the play area, remove it. No effect in "Débutant" (beginner) mode, which has no timeline.</td></tr><tr><td><kbd>Z</kbd></td><td>Zoom the timeline on the selection, the play area or the whole film.</td></tr><tr><td><kbd>Ctrl</kbd> + wheel</td><td>Zoom the timeline. The wheel alone scrolls a zoomed timeline.</td></tr><tr><td><kbd>S</kbd>, <kbd>T</kbd></td><td>Add a stop at the marker, a text at the playhead.</td></tr><tr><td><kbd>Del</kbd>, <kbd>Shift+Del</kbd></td><td>Delete the selected blocks or keyframes; delete them and close the gap.</td></tr><tr><td><kbd>Ctrl+C</kbd>, <kbd>Ctrl+V</kbd></td><td>Copy the selected texts, photos and music; paste them at the playhead.</td></tr><tr><td><kbd>Ctrl+D</kbd>, <kbd>X</kbd></td><td>Duplicate the selected text or photo; split it at the playhead. A video or a music cannot be split.</td></tr><tr><td><kbd>Ctrl</kbd> + click</td><td>Add a block or a keyframe to the selection, or remove it.</td></tr><tr><td><kbd>Ctrl</kbd> + drag on a track</td><td>Select the keyframes inside the rectangle.</td></tr><tr><td><kbd>Alt</kbd> + drag</td><td>Invert the snapping, on the timeline and on the preview.</td></tr><tr><td><kbd>Alt</kbd><kbd>↑</kbd><kbd>↓</kbd></td><td>Move a track in the list.</td></tr><tr><td><kbd>M</kbd></td><td>In the landmark window: hide the landmark and go to the next.</td></tr><tr><td><kbd>Ctrl+Z</kbd>, <kbd>Ctrl+Shift+Z</kbd> or <kbd>Ctrl+Y</kbd></td><td>Undo, redo.</td></tr><tr><td><kbd>Ctrl+O</kbd>, <kbd>Ctrl+S</kbd>, <kbd>Ctrl+Shift+S</kbd></td><td>Open, save, save as.</td></tr><tr><td><kbd>Ctrl+E</kbd></td><td>Open or close the export drawer.</td></tr><tr><td><kbd>F</kbd>, <kbd>G</kbd></td><td>Reframe the view on the track; show the safe zones.</td></tr><tr><td><kbd>[</kbd></td><td>Fold or unfold the panel.</td></tr><tr><td><kbd>?</kbd></td><td>Show the shortcuts.</td></tr><tr><td><kbd>Esc</kbd></td><td>Close the dialog, then the export drawer, then the selection.</td></tr></tbody></table>
 
 <a id="limits"></a>
 ## Reference: formats and limits
@@ -989,10 +1001,10 @@ The mode sets how many settings are shown. It is chosen on first run, then in "R
 
 - A mode hides settings, it does not change the film. A hidden setting keeps its value.
 - A setting you changed stays visible in every mode, with the ↺ mark.
-- The search (<kbd>Ctrl+K</kbd>) also finds hidden sections.
+- The search (<kbd>Ctrl+K</kbd>) also finds hidden sections and the settings of the export drawer.
 - "Débutant" only has "Mon film", "Projet" and "Réglages": see [Make your first film](#first).
 
-<table class="wide"><thead><tr><th>Tab</th><th>"Confirmé" (intermediate)</th><th>"Expert" adds</th></tr></thead><tbody><tr><td>Trace</td><td>List of tracks, line, marker, "Prévoir la sortie", "Corriger les chiffres", track tools.</td><td>Advanced options and marker keyframes.</td></tr><tr><td>Carte</td><td>Terrain exaggeration, choice of imagery, water, forests, landmarks, 3D labels.</td><td>Date and detail of the pictures, terrain source, terrain clean-up, label keyframes.</td></tr><tr><td>Météo, Lumière</td><td>Weather of the outing, clouds, snow, sun, days and nights, colours.</td><td>Rain and haze, atmosphere, cloud shadows, night brightness.</td></tr><tr><td>Survol</td><td>Automatic film, motion, height, duration, distance, tilt, transitions.</td><td>Aim, lead, smoothings.</td></tr><tr><td>Objectif</td><td>Hidden.</td><td>The lens effects.</td></tr><tr><td>Habillage</td><td>Style, titles, counters, profile, minimap, weather, logo, text.</td><td>Forced colours and fonts, credits.</td></tr><tr><td>Timeline</td><td>Texts, media, music, shots, speed, play area.</td><td>Stages, keyframe tracks, marker.</td></tr><tr><td>Export</td><td>Platforms, proportions, resolution, frames per second, quality, several formats, poster.</td><td>Encoding, PNG sequence, overlay alone, direct writing.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Tab</th><th>"Confirmé" (intermediate)</th><th>"Expert" adds</th></tr></thead><tbody><tr><td>Trace</td><td>List of tracks, line, marker, "Prévoir la sortie", "Corriger les chiffres", track tools.</td><td>Advanced options and marker keyframes.</td></tr><tr><td>Carte</td><td>Terrain exaggeration, choice of imagery, water, forests, landmarks, 3D labels.</td><td>Date and detail of the pictures, terrain source, terrain clean-up, label keyframes.</td></tr><tr><td>Météo, Lumière</td><td>Weather of the outing, clouds, snow, sun, days and nights, colours.</td><td>Rain and haze, atmosphere, cloud shadows, night brightness.</td></tr><tr><td>Survol</td><td>Automatic film, motion, height, duration, distance, tilt, transitions.</td><td>Aim, lead, smoothings.</td></tr><tr><td>Objectif</td><td>Hidden.</td><td>The lens effects.</td></tr><tr><td>Habillage</td><td>Style, titles, counters, profile, minimap, weather, logo, text.</td><td>Forced colours and fonts, credits.</td></tr><tr><td>Timeline</td><td>Texts, media, music, shots, speed, play area.</td><td>Stages, keyframe tracks, marker.</td></tr><tr><td>Export</td><td>Platforms, format, resolution, frames per second, quality, several formats, poster.</td><td>Encoding, PNG sequence, overlay alone, direct writing.</td></tr></tbody></table>
 
 <a id="privacy"></a>
 ## Reference: data and licences
@@ -1009,4 +1021,4 @@ The mode sets how many settings are shown. It is chosen on first run, then in "R
 <a id="glossary"></a>
 ## Reference: glossary
 
-<table class="wide"><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td>Track ("trace")</td><td>The recorded or planned route: a series of GPS points.</td></tr><tr><td>Marker ("marqueur")</td><td>The ball, the figure or the photo that travels along the track.</td></tr><tr><td>Flyover ("survol")</td><td>The part of the film where the camera follows the marker, between the opening and the closing.</td></tr><tr><td>Shot ("plan")</td><td>A camera moment: opening, flyover, stop, closing.</td></tr><tr><td>Stop ("arrêt")</td><td>A pause of the marker while the film goes on.</td></tr><tr><td>Stage ("étape")</td><td>One track of an "À la suite" film.</td></tr><tr><td>Block ("bloc")</td><td>An item of the timeline: stop, text, media, music, speed section.</td></tr><tr><td>Keyframe ("image clé")</td><td>A ◆ point of the timeline that fixes a view or a value at one moment.</td></tr><tr><td>Inspector ("inspecteur")</td><td>The right-hand panel, with the settings of the selected block.</td></tr><tr><td>Overlay ("habillage")</td><td>What is drawn over the picture: titles, counters, profile, minimap, logo.</td></tr><tr><td>Template ("gabarit")</td><td>An automatic film ready to apply.</td></tr><tr><td>Landmark ("repère")</td><td>A named place along the track: summit, pass, hut, lake, village.</td></tr><tr><td>Map tile ("image de carte")</td><td>A square of aerial photo or terrain, downloaded on demand.</td></tr><tr><td>D+, D−</td><td>The total ascent and the total descent.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td>Track ("trace")</td><td>The recorded or planned route: a series of GPS points.</td></tr><tr><td>Marker ("marqueur")</td><td>The ball, the figure or the photo that travels along the track.</td></tr><tr><td>Flyover ("survol")</td><td>The part of the film where the camera follows the marker, between the opening and the closing.</td></tr><tr><td>Shot ("plan")</td><td>A camera moment: opening, flyover, stop, closing.</td></tr><tr><td>Stop ("arrêt")</td><td>A pause of the marker while the film goes on.</td></tr><tr><td>Stage ("étape")</td><td>One track of an "À la suite" film.</td></tr><tr><td>Block ("bloc")</td><td>An item of the timeline: stop, text, media, music, speed section.</td></tr><tr><td>Keyframe ("image clé")</td><td>A ◆ (or ■) point of the timeline that fixes a view or a value at one moment.</td></tr><tr><td>Inspector ("inspecteur")</td><td>The right-hand panel, with the settings of the selected block.</td></tr><tr><td>Overlay ("habillage")</td><td>What is drawn over the picture: titles, counters, profile, minimap, logo.</td></tr><tr><td>Template ("gabarit")</td><td>An automatic film ready to apply.</td></tr><tr><td>Landmark ("repère")</td><td>A named place along the track: summit, pass, hut, lake, village.</td></tr><tr><td>Map tile ("image de carte")</td><td>A square of aerial photo or terrain, downloaded on demand.</td></tr><tr><td>D+, D−</td><td>The total ascent and the total descent.</td></tr></tbody></table>

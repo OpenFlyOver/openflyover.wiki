@@ -996,7 +996,7 @@ The film is part of `Settings`: saving and undo need no extra code.
 
 #### Landmarks (`osm/`)
 
-- `overpass.ts`: one bounded query per track (a bounding box, not `around:`), one request at a time, one retry then the next endpoint, form-encoded POST, cached for 30 days (`CACHE_TTL_MS`).
+- `overpass.ts`: one bounded query per track (a bounding box, not `around:`), one request at a time, the next endpoint when one fails (the one that works is remembered), form-encoded POST, cached for 30 days (`CACHE_TTL_MS`).
 - `landmarks.ts`: distance to the track is computed locally. Changing the kinds or the distance sends no request.
 - Each landmark is « Auto », « Toujours » or « Jamais » (`landmarkMode`, `withMode`). The density caps the Auto ones.
 - `ui/LandmarkMap.tsx`: the window with the map and the profile to pick them.
