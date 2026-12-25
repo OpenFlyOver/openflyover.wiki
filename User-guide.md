@@ -650,6 +650,7 @@ The overlay draws on the film the titles, the counters, the profile, the minimap
 - "Étiquettes 3D", in the "Carte" tab, chooses what shows: named GPX points, start and finish, photos, "Photos sur le relief".
 - "Bornes kilométriques" adds a label at each kilometre.
 - The size goes from ×0.6 to ×3 (a new project starts at ×1, or about ×2.4 on a phone held upright; the figure is the size on screen, larger in a vertical film), and the range is adjustable.
+- A town, a large lake or a summit above 3,000 m is written larger, a hamlet or a pond smaller. A thin line joins each name to its point on the ground.
 - In vertical formats, labels are enlarged by themselves: ×1.5 in 9:16, ×1.2 in 4:5.
 - "Couleurs des étiquettes" chooses a kind of label, then its colour. Labels take the font and the panel of the style.
 - Keyframes hide or show them during the film: see [Edit on the timeline](#edit).
