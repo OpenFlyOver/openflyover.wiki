@@ -509,7 +509,7 @@ The timeline carries the shots, the stops, the texts, the media and the music of
 
 <details><summary>Show the details (6 rows)</summary>
 
-<table class="wide"><thead><tr><th>To add</th><th>How</th></tr></thead><tbody><tr><td>A stop</td><td>The "+" of the "Plans" track, or <kbd>S</kbd>, at the marker.</td></tr><tr><td>A text</td><td>The "+" of the "Textes" track, or <kbd>T</kbd>, at the playhead. "Couleur et police" gives it its own.</td></tr><tr><td>A photo, a video</td><td>The "+" of the "Médias" track, or a drop on the timeline.</td></tr><tr><td>A music</td><td>The "+" of the "Musique" track, or a drop of the file.</td></tr><tr><td>A speed section</td><td>The "+" of the "Vitesse" track, or right click on the track › "Accélérer / ralentir ici".</td></tr><tr><td>A camera keyframe</td><td>The ◇ of the "Plans" track: see <a href="#camera">Change the camera</a>.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>To add</th><th>How</th></tr></thead><tbody><tr><td>A stop</td><td>The "+" of the "Plans" track, or <kbd>S</kbd>, at the marker.</td></tr><tr><td>A text</td><td>The "+" of the "Textes" track, or <kbd>T</kbd>, at the playhead. "Style du texte" gives it its own.</td></tr><tr><td>A photo, a video</td><td>The "+" of the "Médias" track, or a drop on the timeline.</td></tr><tr><td>A music</td><td>The "+" of the "Musique" track, or a drop of the file.</td></tr><tr><td>A speed section</td><td>The "+" of the "Vitesse" track, or right click on the track › "Accélérer / ralentir ici".</td></tr><tr><td>A camera keyframe</td><td>The ◇ of the "Plans" track: see <a href="#camera">Change the camera</a>.</td></tr></tbody></table>
 
 </details>
 
@@ -621,6 +621,7 @@ The overlay draws on the film the titles, the counters, the profile, the minimap
 
 - The last three styles place the elements themselves. You can move them afterwards.
 - Each style also applies to the poster, with its own layout.
+- "Animation des textes" (text animation) sets how the titles, the cards and the texts come in and go out: "Aucune" (none), "Fondu" (fade), "Fondu et glissement" (fade and slide) or "Révélation" (reveal). For a single text, click its block.
 
 ### Overlay options
 
