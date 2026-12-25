@@ -179,7 +179,7 @@ Tauri wraps a website in a native window that uses the system's own web engine (
 
 Tests are small programs that check the code automatically. Unit tests call one module with known inputs and compare the answer. End-to-end (e2e) tests start the real app in a browser without a window and click through it like a user.
 
-**Here:** Vitest runs about 4,260 unit tests in 252 files, in Node, with a simulated browser called jsdom for the files that need one (the interface components included). `npm run e2e` drives the app in headless Chromium with puppeteer-core, through 20 scenarios. `cargo test` checks the Rust code.
+**Here:** Vitest runs about 4,270 unit tests in 252 files, in Node, with a simulated browser called jsdom for the files that need one (the interface components included). `npm run e2e` drives the app in headless Chromium with puppeteer-core, through 20 scenarios. `cargo test` checks the Rust code.
 
 #### Linting
 
