@@ -404,6 +404,15 @@ The "Carte" (map) tab chooses the pictures laid on the terrain and what comes on
 
 By default, the film shows the weather and the sun of the day of the outing. The "Météo" and "Lumière" tabs change them.
 
+### Choose a look
+
+1. Open "Lumière" (light) › "Ambiance" (look).
+2. Choose "Naturel" (natural), "Heure dorée" (golden hour), "Matin doux" (soft morning), "Plein midi" (midday), "Hiver" (winter) or "Nuit claire" (clear night).
+3. Then change a setting if needed: the look becomes "Personnalisé" (custom).
+
+- A look sets the sun, the clouds, the snow, the colours, the exposure, the bloom and the lens flare together. It replaces your values.
+- "Naturel" goes back to the light and the weather of the day of the outing. <kbd>Ctrl+Z</kbd> puts your settings back.
+
 ### Set the weather and the clouds
 
 1. Open the "Météo" (weather) tab.
@@ -1019,7 +1028,7 @@ The mode sets how many settings are shown. It is chosen on first run, then in "R
 - The search (<kbd>Ctrl+K</kbd>) also finds hidden sections and the settings of the export drawer.
 - "Débutant" only has "Mon film", "Projet" and "Réglages": see [Make your first film](#first).
 
-<table class="wide"><thead><tr><th>Tab</th><th>"Confirmé" (intermediate)</th><th>"Expert" adds</th></tr></thead><tbody><tr><td>Trace</td><td>List of tracks, line, marker, "Prévoir la sortie", "Corriger les chiffres", track tools.</td><td>Advanced options and marker keyframes.</td></tr><tr><td>Carte</td><td>Terrain exaggeration, choice of imagery, water, forests, landmarks, 3D labels.</td><td>Date and detail of the pictures, terrain source, terrain clean-up, label keyframes.</td></tr><tr><td>Météo, Lumière</td><td>Weather of the outing, clouds, snow, sun, days and nights, colours.</td><td>Rain and haze, atmosphere, cloud shadows, night brightness.</td></tr><tr><td>Survol</td><td>Automatic film, motion, height, duration, distance, tilt, transitions.</td><td>Aim, lead, smoothings.</td></tr><tr><td>Objectif</td><td>Hidden.</td><td>The lens effects.</td></tr><tr><td>Habillage</td><td>Style, colour harmony, titles, counters, profile, minimap, weather, logo, text.</td><td>Forced colours and fonts, credits.</td></tr><tr><td>Timeline</td><td>Texts, media, music, shots, speed, play area.</td><td>Stages, keyframe tracks, marker.</td></tr><tr><td>Export</td><td>Platforms, format, resolution, frames per second, quality, several formats, poster.</td><td>Encoding, PNG sequence, overlay alone, direct writing.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Tab</th><th>"Confirmé" (intermediate)</th><th>"Expert" adds</th></tr></thead><tbody><tr><td>Trace</td><td>List of tracks, line, marker, "Prévoir la sortie", "Corriger les chiffres", track tools.</td><td>Advanced options and marker keyframes.</td></tr><tr><td>Carte</td><td>Terrain exaggeration, choice of imagery, water, forests, landmarks, 3D labels.</td><td>Date and detail of the pictures, terrain source, terrain clean-up, label keyframes.</td></tr><tr><td>Météo, Lumière</td><td>Look, weather of the outing, clouds, snow, sun, days and nights, colours.</td><td>Rain and haze, atmosphere, cloud shadows, night brightness.</td></tr><tr><td>Survol</td><td>Automatic film, motion, height, duration, distance, tilt, transitions.</td><td>Aim, lead, smoothings.</td></tr><tr><td>Objectif</td><td>Hidden.</td><td>The lens effects.</td></tr><tr><td>Habillage</td><td>Style, colour harmony, titles, counters, profile, minimap, weather, logo, text.</td><td>Forced colours and fonts, credits.</td></tr><tr><td>Timeline</td><td>Texts, media, music, shots, speed, play area.</td><td>Stages, keyframe tracks, marker.</td></tr><tr><td>Export</td><td>Platforms, format, resolution, frames per second, quality, several formats, poster.</td><td>Encoding, PNG sequence, overlay alone, direct writing.</td></tr></tbody></table>
 
 <a id="privacy"></a>
 ## Reference: data and licences
