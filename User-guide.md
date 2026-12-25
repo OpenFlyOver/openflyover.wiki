@@ -615,7 +615,7 @@ The overlay draws on the film the titles, the counters, the profile, the minimap
 
 <details><summary>Show the details (5 rows)</summary>
 
-<table class="wide"><thead><tr><th>"Style"</th><th>Look</th></tr></thead><tbody><tr><td>"Éditorial", "Diffusion", "Application"</td><td>Three styles with panels.</td></tr><tr><td>"Néon nuit"</td><td>A coloured glow. "Couleur du néon" changes it, cyan by default.</td></tr><tr><td>"Cinéma"</td><td>Black bars, figures on a subtitle line.</td></tr><tr><td>"Journal de bord"</td><td>A sheet of paper on the left: figures in a list, map, profile.</td></tr><tr><td>"Tableau sportif"</td><td>A dark band with large figures above the profile.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>"Style"</th><th>Look</th></tr></thead><tbody><tr><td>"Éditorial", "Diffusion", "Application"</td><td>Three styles with panels.</td></tr><tr><td>"Néon nuit"</td><td>A coloured glow. "Couleur du néon" changes it, cyan by default.</td></tr><tr><td>"Cinéma"</td><td>Figures on a subtitle line, on black bars or on the darkened picture: "Bords de l’image" (edges of the picture), "Bandes noires" or "Fondu" (fade). Until you choose, "Fondu" in a portrait film, "Bandes noires" otherwise.</td></tr><tr><td>"Journal de bord"</td><td>A sheet of paper on the left: figures in a list, map, profile.</td></tr><tr><td>"Tableau sportif"</td><td>A dark band with large figures above the profile.</td></tr></tbody></table>
 
 </details>
 
