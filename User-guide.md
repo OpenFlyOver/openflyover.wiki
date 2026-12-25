@@ -62,7 +62,7 @@ The screen reads like a video editor: settings on the left, the picture in the m
 
 ### Read the status bar
 
-<table class="wide"><thead><tr><th>Message</th><th>Meaning</th></tr></thead><tbody><tr><td>"Chargement de la carte… 72 %"</td><td>The view waits for map tiles. Once it is gone, the preview plays without blurred areas.</td></tr><tr><td>"Chargement : Météo, Repères"</td><td>Layers are coming: weather, landmarks, region, water, forests, glaciers.</td></tr><tr><td>"N images de carte en erreur"</td><td>In yellow. The tiles are loaded again automatically.</td></tr><tr><td>"Échec du chargement : Forêts"</td><td>In yellow. Hover to read the reason. The layer is asked again on its own, after 10 s then less and less often, and as soon as the network is back.</td></tr><tr><td>Credits, on the right</td><td>The sources in short. The licences, the date of the IGN update and the performance figures are in "À propos et mises à jour".</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Message</th><th>Meaning</th></tr></thead><tbody><tr><td>"Chargement de la carte… 72 %"</td><td>The view waits for map tiles. Once it is gone, the preview plays without blurred areas.</td></tr><tr><td>"Chargement : Météo, Repères"</td><td>Layers are coming: weather, landmarks, region, water, forests, glaciers.</td></tr><tr><td>"N images de carte en erreur"</td><td>In yellow. The tiles are loaded again automatically.</td></tr><tr><td>"Échec du chargement : Forêts"</td><td>Hover to read the reason. "Réessayer" (retry) asks the layer again at once. Otherwise it is asked again on its own, after 10 s then less and less often, and as soon as the network is back.</td></tr><tr><td>Credits, on the right</td><td>The sources in short. The licences, the date of the IGN update and the performance figures are in "À propos et mises à jour".</td></tr></tbody></table>
 
 <a id="import"></a>
 ## Import a track
@@ -123,7 +123,7 @@ The card of each track, in the "Trace" tab, gives it times, an elevation, correc
 
 ### Correct the figures
 
-1. Open "Corriger les chiffres" in the card of the track.
+1. Open "Corriger les chiffres" in the card of the track. With several tracks, unfold "Chiffres et outils" (figures and tools) first.
 2. Enter the distance, the ascent, the highest point, the duration (as 5:30) or the top speed.
 3. Click "Appliquer" (apply).
 
@@ -132,7 +132,7 @@ The card of each track, in the "Trace" tab, gives it times, an elevation, correc
 
 ### Retouch the track
 
-1. Click "Outils de la trace…" (track tools) in the card of the track.
+1. Click "Outils de la trace…" (track tools) in the card of the track. With several tracks, unfold "Chiffres et outils" (figures and tools) first.
 2. Choose a tool on the left.
 3. Set it on the right and read the effect: distance, ascent, duration and points before → after.
 4. Click "Appliquer". "Annuler", in the window or in the message, puts the track back.
@@ -165,7 +165,7 @@ From two tracks on, "Plusieurs traces" (several tracks), in the "Trace" tab, cho
 
 1. Click "Outils de la trace…" (track tools) in the card of the track, then "Découper en étapes" (split into stages).
 2. Choose where to cut: "À chaque jour" (each day), "Aux longues pauses" (long pauses, set "Pause d'au moins") or "À la main" (by hand: drag on the profile, then "Couper ici").
-3. Check the list of stages and their length, then click "Appliquer".
+3. Check the list of stages and their length (the top view shows each in its colour), then click "Appliquer".
 4. In the list of tracks, choose for each stage its colour (the dot) and its activity: swimmer, cyclist, runner…
 
 - The film plays "À la suite" (one after another): the same flight, with a card and a transition between the stages.
@@ -956,7 +956,7 @@ Offline, the terrain stays coarse outside the prepared corridor.
 
 The status bar shows "Échec du chargement" and names the layer.
 
-It is asked again on its own, after 10 s then less and less often, and as soon as the network is back.
+"Réessayer" (retry), next to it, asks it again at once. Otherwise it is asked again on its own, after 10 s then less and less often, and as soon as the network is back.
 
 </details>
 
