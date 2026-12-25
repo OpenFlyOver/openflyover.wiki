@@ -672,12 +672,13 @@ The app reads GPX, FIT, IGC, KML and KMZ files, up to 64 MB. `importFile` (`src/
 
 The first track of an empty project also gets the automatic film « Standard ». `applyAutoFilm` (`src/ui/autoFilm.ts`) sets its duration, shots and stops. The film stays paused.
 
-« Outils de la trace » offers eight tools, one file each in `src/import/tools/`:
+« Outils de la trace » offers nine tools, one file each in `src/import/tools/`:
 
 - `trim.ts` and `cutSection.ts` remove the ends or a middle section.
 - `removeSpikes.ts`, `removePauses.ts` and `simplify.ts` remove points.
 - `reverse.ts` and `shiftTime.ts` change the direction and the time.
 - `groundElevation.ts` takes the height of the relief.
+- `splitStages.ts` (« Découper en étapes ») makes several tracks of one. `applyStageSplit` puts them in the project, flown « À la suite ».
 
 A tool can change the distance at which a point sits. `src/ui/applyTrackTool.ts` therefore calls `remapFilm` (`src/film/remap.ts`), which moves the stops and keyframes of the film.
 

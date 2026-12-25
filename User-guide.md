@@ -137,9 +137,9 @@ The card of each track, in the "Trace" tab, gives it times, an elevation, correc
 3. Set it on the right and read the effect: distance, ascent, duration and points before → after.
 4. Click "Appliquer". "Annuler", in the window or in the message, puts the track back.
 
-<details><summary>Show the details (8 rows)</summary>
+<details><summary>Show the details (9 rows)</summary>
 
-<table class="wide"><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td>"Rogner le début et la fin" (trim)</td><td>Cuts before the real start or after the finish. Drag on the profile or use the two sliders. The remaining times are kept.</td></tr><tr><td>"Retirer une section" (remove a section)</td><td>Removes a stretch in the middle. "Relier en ligne droite" joins both sides. "Couper en deux morceaux" draws and counts nothing between them.</td></tr><tr><td>"Supprimer les pics GPS" (remove spikes)</td><td>Removes points thrown far away: at least 100 m, more than 4 times your usual speed. "Seuil" makes it stricter or more tolerant.</td></tr><tr><td>"Retirer les pauses" (remove pauses)</td><td>Removes the stops (within 15 m for more than 2 minutes), lists them and brings the later times forward. Needs times.</td></tr><tr><td>"Simplifier"</td><td>Removes aligned points, within 2 m by default. A warning appears beyond 8 m.</td></tr><tr><td>"Inverser le sens" (reverse)</td><td>Runs the track backwards. Times stay increasing.</td></tr><tr><td>"Décaler l'heure" (shift the time)</td><td>Shifts every time, or sets a new start date and time. Weather and snow follow. Needs times.</td></tr><tr><td>"Recaler l'altitude sur le relief" (set the elevation on the terrain)</td><td>Replaces the recorded elevation with the terrain's under each point, when the device read a wrong elevation. Nothing to type: the ascent is computed again and a track recorded too high is no longer drawn in the air. Needs a connection or an offline pack.</td></tr><tr><td>"Exporter la trace en GPX"</td><td>Saves the retouched track, with heart rate, cadence, power and temperature if it had them.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td>"Rogner le début et la fin" (trim)</td><td>Cuts before the real start or after the finish. Drag on the profile or use the two sliders. The remaining times are kept.</td></tr><tr><td>"Retirer une section" (remove a section)</td><td>Removes a stretch in the middle. "Relier en ligne droite" joins both sides. "Couper en deux morceaux" draws and counts nothing between them.</td></tr><tr><td>"Supprimer les pics GPS" (remove spikes)</td><td>Removes points thrown far away: at least 100 m, more than 4 times your usual speed. "Seuil" makes it stricter or more tolerant.</td></tr><tr><td>"Retirer les pauses" (remove pauses)</td><td>Removes the stops (within 15 m for more than 2 minutes), lists them and brings the later times forward. Needs times.</td></tr><tr><td>"Simplifier"</td><td>Removes aligned points, within 2 m by default. A warning appears beyond 8 m.</td></tr><tr><td>"Inverser le sens" (reverse)</td><td>Runs the track backwards. Times stay increasing.</td></tr><tr><td>"Décaler l'heure" (shift the time)</td><td>Shifts every time, or sets a new start date and time. Weather and snow follow. Needs times.</td></tr><tr><td>"Recaler l'altitude sur le relief" (set the elevation on the terrain)</td><td>Replaces the recorded elevation with the terrain's under each point, when the device read a wrong elevation. Nothing to type: the ascent is computed again and a track recorded too high is no longer drawn in the air. Needs a connection or an offline pack.</td></tr><tr><td>"Découper en étapes" (split into stages)</td><td>Makes several tracks of one: see <a href="#multi">Several tracks</a>.</td></tr><tr><td>"Exporter la trace en GPX"</td><td>Saves the retouched track, with heart rate, cadence, power and temperature if it had them.</td></tr></tbody></table>
 
 </details>
 
@@ -160,6 +160,19 @@ From two tracks on, "Plusieurs traces" (several tracks), in the "Trace" tab, cho
 
 - The flyover, the weather, the landmarks and the climbs follow the first track.
 - The arrow of another track makes it the first. Its colour chip changes its colour.
+
+### Split a long track into stages
+
+1. Click "Outils de la trace…" (track tools) in the card of the track, then "Découper en étapes" (split into stages).
+2. Choose where to cut: "À chaque jour" (each day), "Aux longues pauses" (long pauses, set "Pause d'au moins") or "À la main" (by hand: drag on the profile, then "Couper ici").
+3. Check the list of stages and their length, then click "Appliquer".
+4. In the list of tracks, choose for each stage its colour (the dot) and its activity: swimmer, cyclist, runner…
+
+- The film plays "À la suite" (one after another): the same flight, with a card and a transition between the stages.
+- The activity gives the figure of the marker during the stage. Choosing one sets the marker to "Figurine".
+- Stops, keyframes, texts and photos stay at the same place of the route. The time of a night or a pause where you cut no longer counts.
+- Figures corrected by hand are cleared. Stage cards replace the day cards.
+- "Annuler" (undo), in the message, or Ctrl+Z puts the whole track back.
 
 ### Make a film in stages
 
