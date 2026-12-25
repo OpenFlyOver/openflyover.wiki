@@ -164,7 +164,7 @@ From two tracks on, "Plusieurs traces" (several tracks), in the "Trace" tab, cho
 ### Split a long track into stages
 
 1. Click "Outils de la trace…" (track tools) in the card of the track, then "Découper en étapes" (split into stages).
-2. Choose where to cut: "À chaque jour" (each day), "Aux longues pauses" (long pauses, set "Pause d'au moins") or "À la main" (by hand: drag on the profile, then "Couper ici").
+2. Choose the split: "Par jour" (each day), "Par pause" (by pause, set "Durée minimale d'une pause") or "Manuel" (manual: drag on the profile, then "Couper ici").
 3. Check the list of stages and their length (the top view shows each in its colour), then click "Appliquer".
 4. In the list of tracks, choose for each stage its colour (the dot) and its activity: swimmer, cyclist, runner…
 
