@@ -39,7 +39,7 @@ Everything runs on the user's machine. The app contacts open data services for m
 ### The feature areas
 
 - **Tracks**: files, or activities fetched from Strava.
-- **Scene**: relief, water, snow, forests, sky, clouds, and the names of places.
+- **Scene**: relief, water, snow, forests, sky, clouds, village lights, and the names of places.
 - **Film**: camera, speed, texts, photos, music and keyframes. A keyframe is a value set at one point of the track.
 - **Overlay**: counters, titles and mini-map over the 3D image.
 - **Projects**: saved files, undo, and presets, which are named sets of settings.
@@ -50,7 +50,7 @@ The [repository tour](#repo-tour) gives the [folder of each area](#module-files)
 <a id="decisions"></a>
 ### Key decisions, and the reason the repository gives for each
 
-<table class="wide"><thead><tr><th>Decision</th><th>Reason</th><th>Consequence for you</th></tr></thead><tbody><tr><td>No application server</td><td>A server costs money, must be secured and would see the tracks (<a href="How-it-works">how-it-works.html</a>).</td><td>The website is a folder of files. There is no database and no server code to run.</td></tr><tr><td>Open sources without a key</td><td>Project rule (<a href="Contributing"><code>CONTRIBUTING.md</code></a>).</td><td>Follow the <a href="#recipe-source">recipe</a> to add a source.</td></tr><tr><td>One code base for website and desktop</td><td>Both must always work (<code>CONTRIBUTING.md</code>), and both load the same <code>dist/</code> folder, which <a href="#npm-vite">the build</a> produces.</td><td>Files and storage go through <code>getPlatform()</code> (<a href="#platform-abstraction">part 4</a>).</td></tr><tr><td>Each film frame depends only on the progress along the track and the film time</td><td>The export can render any frame alone, and it matches the preview.</td><td>Keep no state between frames in <code>src/flyover/</code>, <code>src/overlay/draw.ts</code> or <code>src/film/clock.ts</code>.</td></tr><tr><td>FIT files read by our own code</td><td>The licence of Garmin's own library forbids redistribution (<a href="Data-sources"><code>docs/sources.md</code></a>).</td><td><code>src/import/fit.ts</code> is ours to maintain.</td></tr><tr><td>Settings saved generically</td><td>The save code goes through the list of all settings. A new one is saved and reloaded without any change to <code>src/project/document.ts</code>.</td><td>A new setting needs a type, a default and a control (<a href="#recipe-setting">recipe</a>).</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Decision</th><th>Reason</th><th>Consequence for you</th></tr></thead><tbody><tr><td>No application server</td><td>A server costs money, must be secured and would see the tracks (<a href="How-it-works">how-it-works.html</a>).</td><td>The website is a folder of files. There is no database and no server code to run.</td></tr><tr><td>Open sources without a key</td><td>Project rule (<a href="Contributing"><code>CONTRIBUTING.md</code></a>).</td><td>Follow the <a href="#recipe-source">recipe</a> to add a source.</td></tr><tr><td>One code base for website and desktop</td><td>Both must always work (<code>CONTRIBUTING.md</code>), and both load the same <code>dist/</code> folder, which <a href="#npm-vite">the build</a> produces.</td><td>Files and storage go through <code>getPlatform()</code> (<a href="#platform-abstraction">part 4</a>).</td></tr><tr><td>Each film frame depends only on the progress along the track and the film time</td><td>The export can render any frame alone, and it matches the preview. Only the fade of the <a href="#d-scene">labels</a> looks back.</td><td>Keep no state between frames in <code>src/flyover/</code>, <code>src/overlay/draw.ts</code> or <code>src/film/clock.ts</code>.</td></tr><tr><td>FIT files read by our own code</td><td>The licence of Garmin's own library forbids redistribution (<a href="Data-sources"><code>docs/sources.md</code></a>).</td><td><code>src/import/fit.ts</code> is ours to maintain.</td></tr><tr><td>Settings saved generically</td><td>The save code goes through the list of all settings. A new one is saved and reloaded without any change to <code>src/project/document.ts</code>.</td><td>A new setting needs a type, a default and a control (<a href="#recipe-setting">recipe</a>).</td></tr></tbody></table>
 
 <a id="mental-model"></a>
 ## The web notions this project uses
@@ -198,7 +198,7 @@ Git records the history of the files. GitHub hosts the shared copy at `github.co
 - **Push**: to send your commits to GitHub.
 - **Pull request**: a page on GitHub that proposes to add a branch to `master`. It shows the changes and the results of the checks.
 - **Merge**: to add the changes of a branch to another one. `CONTRIBUTING.md` asks for a squash merge, which turns the pull request into a single commit. The history also holds merge commits, which keep each commit of the branch.
-- **Tag**: a permanent name for one commit. `v1.6.0` names the commit of version 1.6.0.
+- **Tag**: a permanent name for one commit. `v1.7.0` names the commit of version 1.7.0.
 
 <table class="wide"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>git status</code></td><td>Shows the current branch and the files you changed.</td></tr><tr><td><code>git switch master</code></td><td>Goes to the branch <code>master</code>. The files on disk change to match it.</td></tr><tr><td><code>git switch -c fix/label</code></td><td>Creates the branch <code>fix/label</code> from the current one and goes to it.</td></tr><tr><td><code>git pull</code></td><td>Downloads the new commits of the current branch from GitHub and adds them to yours.</td></tr><tr><td><code>git add src/main.tsx</code></td><td>Selects a changed file for the next commit. <code>git add -A</code> selects all of them.</td></tr><tr><td><code>git commit -m "message"</code></td><td>Records the selected changes on your machine.</td></tr><tr><td><code>git push -u origin fix/label</code></td><td>Sends the branch to GitHub, whose short name is <code>origin</code>. Later pushes of this branch need only <code>git push</code>.</td></tr></tbody></table>
 
@@ -612,7 +612,7 @@ One import goes upward by design: `film` uses types and helpers of `overlay`. Te
 
 Most files start with a comment that states their role. Unit tests sit next to the code (`*.test.ts`).
 
-<table class="wide"><thead><tr><th>Folder</th><th>Role</th><th>Open first</th></tr></thead><tbody><tr><td><code>core</code></td><td>Shared types, number helpers, error messages, limits per device.</td><td><code>types.ts</code>, <code>deviceBudget.ts</code>, <code>math.ts</code></td></tr><tr><td><code>import</code></td><td>Reads a track file and computes its figures. <code>tools/</code> holds the track tools.</td><td><code>index.ts</code>, <code>gpx.ts</code>, <code>stats.ts</code></td></tr><tr><td><code>geo</code></td><td>Converts between degrees, Earth-centred metres, local metres and tiles.</td><td><code>ellipsoid.ts</code>, <code>mercator.ts</code>, <code>lonLat.ts</code></td></tr><tr><td><code>terrain</code></td><td>Lists the tile servers, fetches the tiles, chooses their detail and builds the relief.</td><td><code>sources.ts</code>, <code>engine.ts</code>, <code>fetch.ts</code></td></tr><tr><td><code>osm</code></td><td>Landmarks, water, forests, glaciers, regions, boundaries and summits, mostly from OpenStreetMap.</td><td><code>overpass.ts</code>, <code>store.ts</code>, <code>landmarks.ts</code></td></tr><tr><td><code>weather</code></td><td>Weather of the outing, and its effect on the scene: haze, clouds, snow.</td><td><code>openMeteo.ts</code>, <code>store.ts</code>, <code>sceneWeather.ts</code></td></tr><tr><td><code>flyover</code></td><td>Path of the marker, speed along the track, camera, sun, nights, climbs, race.</td><td><code>camera.ts</code>, <code>filmCamera.ts</code>, <code>pacing.ts</code></td></tr><tr><td><code>film</code></td><td>The film model, its clock, the edits of the timeline, photos, videos and sound.</td><td><code>model.ts</code>, <code>clock.ts</code>, <code>timeline.ts</code></td></tr><tr><td><code>scene</code></td><td>The 3D view: relief, track, marker, labels, sky, clouds.</td><td><code>FlyoverCanvas.tsx</code>, <code>TerrainLayer.tsx</code>, <code>FlyoverRig.tsx</code></td></tr><tr><td><code>overlay</code></td><td>Titles, counters, profile, map and photos drawn in 2D over the film.</td><td><code>compose.ts</code>, <code>settings.ts</code>, <code>themes.ts</code></td></tr><tr><td><code>export</code></td><td>Turns the project into a video, images or a queue of films.</td><td><code>ExportController.tsx</code>, <code>schedule.ts</code>, <code>encoder.ts</code></td></tr><tr><td><code>poster</code></td><td>A printable image of the outing.</td><td><code>layout.ts</code>, <code>draw.ts</code>, <code>PosterPanel.tsx</code></td></tr><tr><td><code>plan</code></td><td>Estimated times for a route with no recorded time.</td><td><code>timing.ts</code></td></tr><tr><td><code>offline</code></td><td>Selects and downloads the tiles of an area for use without network.</td><td><code>plan.ts</code>, <code>policy.ts</code>, <code>download.ts</code></td></tr><tr><td><code>project</code></td><td>Project file, its migrations, presets and undo.</td><td><code>document.ts</code>, <code>apply.ts</code>, <code>history.ts</code></td></tr><tr><td><code>platform</code></td><td>Files, storage and windows, for the browser and for the desktop.</td><td><code>platform.ts</code>, <code>web.ts</code>, <code>desktop.ts</code></td></tr><tr><td><code>state</code></td><td>The main store, and the wait between two attempts of a request.</td><td><code>store.ts</code>, <code>retry.ts</code></td></tr><tr><td><code>strava</code></td><td>Connection to Strava and conversion of an activity to a track.</td><td><code>api.ts</code>, <code>track.ts</code></td></tr><tr><td><code>i18n</code></td><td>The texts in five languages, and the formats of numbers and dates.</td><td><code>index.ts</code>, <code>messages.ts</code>, <code>format.ts</code></td></tr><tr><td><code>ui</code></td><td>Panels, top bar, timeline, dialogs. <code>primitives/</code> holds the basic controls.</td><td><code>projectActions.ts</code>, <code>Timeline.tsx</code>, <code>SettingsPanel.tsx</code></td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Folder</th><th>Role</th><th>Open first</th></tr></thead><tbody><tr><td><code>core</code></td><td>Shared types, number helpers, error messages, limits per device, colour harmonies.</td><td><code>types.ts</code>, <code>deviceBudget.ts</code>, <code>harmonies.ts</code></td></tr><tr><td><code>import</code></td><td>Reads a track file and computes its figures. <code>tools/</code> holds the track tools.</td><td><code>index.ts</code>, <code>gpx.ts</code>, <code>stats.ts</code></td></tr><tr><td><code>geo</code></td><td>Converts between degrees, Earth-centred metres, local metres and tiles.</td><td><code>ellipsoid.ts</code>, <code>mercator.ts</code>, <code>lonLat.ts</code></td></tr><tr><td><code>terrain</code></td><td>Lists the tile servers, fetches the tiles, chooses their detail and builds the relief.</td><td><code>sources.ts</code>, <code>engine.ts</code>, <code>fetch.ts</code></td></tr><tr><td><code>osm</code></td><td>Landmarks, water, forests, glaciers, regions, boundaries and summits, mostly from OpenStreetMap.</td><td><code>overpass.ts</code>, <code>store.ts</code>, <code>landmarks.ts</code></td></tr><tr><td><code>weather</code></td><td>Weather of the outing, and its effect on the scene: haze, clouds, snow.</td><td><code>openMeteo.ts</code>, <code>store.ts</code>, <code>sceneWeather.ts</code></td></tr><tr><td><code>flyover</code></td><td>Path of the marker, speed along the track, camera, sun, nights, climbs, race.</td><td><code>camera.ts</code>, <code>filmCamera.ts</code>, <code>pacing.ts</code></td></tr><tr><td><code>film</code></td><td>The film model, its clock, the edits of the timeline, photos, videos and sound.</td><td><code>model.ts</code>, <code>clock.ts</code>, <code>timeline.ts</code></td></tr><tr><td><code>scene</code></td><td>The 3D view: relief, track, marker, labels, sky, clouds, looks.</td><td><code>FlyoverCanvas.tsx</code>, <code>TerrainLayer.tsx</code>, <code>FlyoverRig.tsx</code></td></tr><tr><td><code>overlay</code></td><td>Titles, counters, profile, map and photos drawn in 2D over the film.</td><td><code>compose.ts</code>, <code>settings.ts</code>, <code>themes.ts</code></td></tr><tr><td><code>export</code></td><td>Turns the project into a video, images or a queue of films.</td><td><code>ExportController.tsx</code>, <code>schedule.ts</code>, <code>encoder.ts</code></td></tr><tr><td><code>poster</code></td><td>A printable image of the outing.</td><td><code>layout.ts</code>, <code>draw.ts</code>, <code>PosterPanel.tsx</code></td></tr><tr><td><code>plan</code></td><td>Estimated times for a route with no recorded time.</td><td><code>timing.ts</code></td></tr><tr><td><code>offline</code></td><td>Selects and downloads the tiles of an area for use without network.</td><td><code>plan.ts</code>, <code>policy.ts</code>, <code>download.ts</code></td></tr><tr><td><code>project</code></td><td>Project file, its migrations, presets, harmonies and undo.</td><td><code>document.ts</code>, <code>apply.ts</code>, <code>history.ts</code></td></tr><tr><td><code>platform</code></td><td>Files, storage and windows, for the browser and for the desktop.</td><td><code>platform.ts</code>, <code>web.ts</code>, <code>desktop.ts</code></td></tr><tr><td><code>state</code></td><td>The main store, and the wait between two attempts of a request.</td><td><code>store.ts</code>, <code>retry.ts</code></td></tr><tr><td><code>strava</code></td><td>Connection to Strava and conversion of an activity to a track.</td><td><code>api.ts</code>, <code>track.ts</code></td></tr><tr><td><code>i18n</code></td><td>The texts in five languages, and the formats of numbers and dates.</td><td><code>index.ts</code>, <code>messages.ts</code>, <code>format.ts</code></td></tr><tr><td><code>ui</code></td><td>Panels, top bar, timeline, dialogs. <code>primitives/</code> holds the basic controls.</td><td><code>projectActions.ts</code>, <code>Timeline.tsx</code>, <code>SettingsPanel.tsx</code></td></tr></tbody></table>
 
 Only `src/ui/primitives/` imports the component library, `@heroui/react`.
 
@@ -656,7 +656,7 @@ Only the sky and the clouds use another frame. It is corrected by the geoid, the
 
 **Rule**
 
-Steps 4 to 6 compute an image from the film time and the settings, never from the previous image. The preview and the export then match.
+Steps 4 to 6 compute an image from the film time and the settings, never from the previous image. The preview and the export then match. The one exception is the fade of the [labels](#d-scene).
 
 <a id="domains"></a>
 ## Core domains, one by one
@@ -678,7 +678,7 @@ The first track of an empty project also gets the automatic film « Standard ».
 - `removeSpikes.ts`, `removePauses.ts` and `simplify.ts` remove points.
 - `reverse.ts` and `shiftTime.ts` change the direction and the time.
 - `groundElevation.ts` takes the height of the relief.
-- `splitStages.ts` (« Découper en étapes ») makes several tracks of one. `applyStageSplit` puts them in the project, flown « À la suite ».
+- `splitStages.ts` (« Découper en étapes ») makes several tracks of one. `applyStageSplit` (`src/ui/applyTrackTool.ts`) puts them in the project, flown « À la suite ».
 
 A tool can change the distance at which a point sits. `src/ui/applyTrackTool.ts` therefore calls `remapFilm` (`src/film/remap.ts`), which moves the stops and keyframes of the film.
 
@@ -695,6 +695,7 @@ A track tool returns the same array when it changes nothing. The app then record
 
 **How to modify**
 
+- For a new tool, follow [Add a track tool](#recipe-tool).
 - For a new file format, write a parser, then add its extension to `SupportedExtension` and `importFile` in `src/import/index.ts`.
 - Run `grep -rn igc src` to find the other places that list the formats: file dialog, messages, system file types.
 
@@ -767,9 +768,13 @@ Send every Overpass query through `overpass.ts`. It runs one request at a time, 
 <a id="d-weather"></a>
 #### Weather, light and snow
 
-`syncWeather` (`src/weather/store.ts`) asks Open-Meteo for the hours of the outing: past weather, or a forecast up to 16 days ahead. `sceneWeather.ts`, `sceneClouds.ts` and `snowLine.ts` turn it into haze, clouds and a snow line.
+`syncWeather` (`src/weather/store.ts`) asks Open-Meteo for the hours of the outing: past weather, or a forecast up to 16 days ahead. `sceneWeather.ts`, `sceneClouds.ts` and `snowLine.ts` turn it into haze, clouds and a snow line. `src/terrain/snowShader.ts` paints the snow on the relief, shaded by the sun.
 
 The sun takes the recorded time of the point under the marker (`sunDateAt`, `src/flyover/sun.ts`). A track without times uses the hour chosen in the settings. `src/flyover/nights.ts` handles the nights of a trip of several days.
+
+At night, `src/scene/villageLightPoints.ts` computes the lights of the villages from the landmarks already loaded, and `src/scene/VillageLights.tsx` draws them.
+
+« Ambiance », at the top of « Lumière », sets the sun, the sky, the snow and the colours in one click. Each look is a row of `LOOKS` (`src/scene/looks.ts`). It only writes existing settings.
 
 **Rule**
 
@@ -786,6 +791,7 @@ A data service may fail without stopping the app. The film plays without its dat
 **How to modify**
 
 - To add or replace an Overpass server, edit `OVERPASS_ENDPOINTS`, then add it to the CSP (see [Security model](#rust-security)).
+- For a new look, follow [Add a look or a colour harmony](#recipe-look).
 - To add a kind of landmark, start from `OsmKind` in `overpass.ts`. The type check then lists the places to complete.
 
 <a id="d-film"></a>
@@ -875,18 +881,21 @@ The scene is a tree of [react-three-fiber](#three) components. `FlyoverCanvas` c
 
 The scene draws on demand. `wakeScene` (`src/scene/renderOnDemand.ts`) draws 30 frames after a change of the stores. Playback and loading tiles keep it drawing.
 
-`Labels.tsx` draws the names: climbs, waypoints, landmarks, boundaries, summits. A source outside the scene publishes its list with `setLabelSource`. For each frame, `labelModel.ts` computes the opacity of a label from its distance and from the relief in front of it. `resolveOverlaps` hides the less important of two labels that overlap.
+`Labels.tsx` draws the names: climbs, waypoints, landmarks, boundaries, summits. A source outside the scene publishes its list with `setLabelSource`. For each frame, `labelModel.ts` decides which ones show, from their distance and from the relief in front of them. `resolveOverlaps` gives a free place to the most important label. One already on screen keeps its place.
+
+While the film runs, `stepPresence` fades each label in and out. It also keeps a label from blinking. On pause or after a jump, the current view alone decides.
 
 **Rule**
 
-Compute the opacity of a label from the current view alone. To cure a flicker, change that function. Do not smooth over time.
+Count in film seconds everything that a label remembers (`labelStepS`), never in real time or in frames. Otherwise the export differs from the preview. To cure a flicker, change the constants of « Stability in time » in `labelModel.ts`.
 
 **Where to look**
 
-- `src/scene/TrackLines.tsx` and `src/scene/trackLineSet.ts`, the lines of the track.
+- `src/scene/TrackLines.tsx`, `src/scene/trackLineSet.ts` and `src/scene/trackLineStyle.ts`, the lines of the track, their edging and their halo.
+- `src/scene/markerSprite.ts` and `src/scene/markerBadge.ts`, the marker and its shadow.
 - `src/scene/labelSources.ts`, the registry of label sources.
 - `src/scene/PhotoPins.tsx`, the photos placed on the relief.
-- Design notes: [On-demand rendering](Architecture-overview#on-demand-rendering), [Climbs and labels](Architecture-track#climbs-and-labels).
+- Design notes: [On-demand rendering](Architecture-overview#on-demand-rendering), [Track and marker](Architecture-track#track-and-marker), [Labels](Architecture-data#openstreetmap-landmarks).
 
 **How to modify**
 
@@ -900,6 +909,12 @@ Compute the opacity of a label from the current view alone. To cure a flicker, c
 The overlay is the 2D layer of the film. Its elements, such as the counters or the elevation profile, are widgets. `drawOverlay` (`src/overlay/compose.ts`) paints one frame on a [canvas](#canvas2d). The preview (`OverlayCanvas.tsx`) and the export (`exportOverlay.ts`) both call it.
 
 `prepareOverlayFilm` (`src/overlay/data.ts`) computes once what does not change during the film. `overlayFilmFrameAt` gives the figures of one frame. A style from `themes.ts` sets the fonts and the colours. A widget sits at an anchor, such as a corner, or at a position set by hand. That position is a share of the frame without its margins.
+
+Three choices are wider than one widget:
+
+- **« Harmonie de couleurs »** colours the tracks, the marker, the labels and the overlay together. See `src/core/harmonies.ts` and `applyHarmony` (`src/project/harmony.ts`).
+- **« Animation des textes »** sets how the texts come in and go out. `textMotion` (`src/overlay/draw.ts`) computes the movement.
+- **« Bords de l’image »** exists for the style « Cinéma » only: black bars or a fade. `cinemaEdgesOf` gives the default: the fade in portrait, the bars otherwise.
 
 **Rule**
 
@@ -915,6 +930,7 @@ Give sizes in units of 1% of the shorter side of the frame, never in pixels. Kee
 **How to modify**
 
 - For a new widget, follow [Add a film widget](#recipe-widget).
+- For a new harmony, follow [Add a look or a colour harmony](#recipe-look).
 
 <a id="d-export"></a>
 ### Export pipeline
@@ -991,7 +1007,7 @@ A project saved by any earlier version opens and gives the same film. The files 
 
 `src/project/history.ts` records the undo steps, 100 at most. Changes of the same setting less than 400 ms apart form one step. `beginGesture` groups a whole drag, and `transaction` groups several changes made by the code.
 
-It covers the settings, not the tracks or the play area. Closing a project has its own « Annuler », in `src/ui/projectActions.ts`.
+It covers the settings and the colours of the tracks. It leaves out the points of the tracks and the play area. A track tool and the closing of a project have their own « Annuler », in the message they show (`src/ui/applyTrackTool.ts`, `src/ui/projectActions.ts`).
 
 Two signs show a change:
 
@@ -1130,12 +1146,12 @@ This output comes from a setting `demoFlag` added to `src/state/store.ts` only:
 *npm run typecheck, shortened*
 
 ```
-src/scene/TerrainLayer.test.tsx(181,47): error TS2741: Property 'demoFlag' is missing
+src/scene/TerrainLayer.test.tsx(182,47): error TS2741: Property 'demoFlag' is missing
   in type '{ terrainSourceId: string; … }' but required in type 'Settings'.
 ```
 
-1. Read the place: the file, then the line and the column, here 181 and 47.
-2. Read the message from its end. The type `Settings` requires a field, and the object at line 181 lacks it.
+1. Read the place: the file, then the line and the column, here 182 and 47.
+2. Read the message from its end. The type `Settings` requires a field, and the object at line 182 lacks it.
 3. Correct the first error, then run the command again: one mistake often gives several errors.
 
 <a id="unit-tests"></a>
@@ -1215,16 +1231,23 @@ The repository gives no way to open an unmerged branch on a phone. `npm run dev`
 
 Continuous integration (CI) runs the checks on GitHub at each change. Each file of `.github/workflows/` is a workflow: a list of jobs and the event that starts them. The results are in the *Actions* tab and at the bottom of each pull request. To read a failure, click its red cross, then the red step.
 
-<table class="wide"><thead><tr><th>Workflow</th><th>When</th><th>What it does</th></tr></thead><tbody><tr><td><code>ci.yml</code> « CI »</td><td>each pull request, each push to <code>master</code></td><td>Jobs <code>lint</code> (also format, cited paths, user guides), <code>test</code>, <code>build</code> (also the size budget) and <code>webkit</code>. <code>types-os</code> builds the types on Windows. <code>rust</code> runs <code>cargo test</code> when <code>src-tauri/</code> changed.</td></tr><tr><td><code>e2e.yml</code> « E2E »</td><td>each pull request, by hand</td><td>The e2e suite. The video export runs only for a <code>release/</code> branch or a manual run. The screenshots of a failure are attached to the run.</td></tr><tr><td><code>security.yml</code> « Security »</td><td>each pull request, each push to <code>master</code>, weekly</td><td>Code scan, known flaws in the Rust crates, flaws and licences of new dependencies.</td></tr><tr><td><code>pages.yml</code> « Website »</td><td>each push to <code>master</code></td><td>Tests, builds and publishes the website.</td></tr><tr><td><code>release-pr.yml</code> « Release pull request »</td><td>push to <code>master</code> that changes a lock file</td><td>Prepares the next patch version when a dependency shipped with the app changed.</td></tr><tr><td><code>release-tag.yml</code> « Release tag »</td><td>merge of a <code>release/</code> branch</td><td>Creates the tag <code>vX.Y.Z</code> and starts the next workflow.</td></tr><tr><td><code>desktop.yml</code> « Desktop installers »</td><td>a <code>v</code> tag, by hand</td><td>Builds the installers. With a tag, creates the GitHub release.</td></tr><tr><td><code>dependabot.yml</code> « Dependabot auto-merge »</td><td>pull requests of Dependabot</td><td>Merges the small updates once the required checks pass.</td></tr><tr><td><code>links.yml</code> « Links »</td><td>weekly</td><td>Reports dead links in the documentation.</td></tr><tr><td><code>wiki.yml</code> « Wiki »</td><td>push to <code>master</code> that changes the docs</td><td>Copies the documentation to the GitHub wiki. Never edit the wiki by hand.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Workflow</th><th>When</th><th>What it does</th></tr></thead><tbody><tr><td><code>ci.yml</code> « CI »</td><td>each pull request, each push to <code>master</code></td><td>Jobs <code>lint</code> (also format, file names, cited paths, user guides), <code>test</code>, <code>build</code> (also the size budget) and <code>webkit</code>. <code>types-os</code> builds the types on Windows. <code>rust</code> runs <code>cargo test</code> when <code>src-tauri/</code> changed.</td></tr><tr><td><code>e2e.yml</code> « E2E »</td><td>each pull request, by hand</td><td>The e2e suite. The video export runs only for a <code>release/</code> branch or a manual run. The screenshots of a failure are attached to the run.</td></tr><tr><td><code>security.yml</code> « Security »</td><td>each pull request, each push to <code>master</code>, weekly</td><td>Code scan, known flaws in the Rust crates, flaws and licences of new dependencies.</td></tr><tr><td><code>pages.yml</code> « Website »</td><td>each push to <code>master</code></td><td>Tests, builds and publishes the website.</td></tr><tr><td><code>release-pr.yml</code> « Release pull request »</td><td>push to <code>master</code> that changes a lock file</td><td>Prepares the next patch version when a dependency shipped with the app changed.</td></tr><tr><td><code>release-tag.yml</code> « Release tag »</td><td>merge of a <code>release/</code> branch</td><td>Creates the tag <code>vX.Y.Z</code> and starts the next workflow.</td></tr><tr><td><code>desktop.yml</code> « Desktop installers »</td><td>a <code>v</code> tag, by hand</td><td>Builds the installers. With a tag, creates the GitHub release.</td></tr><tr><td><code>dependabot.yml</code> « Dependabot auto-merge »</td><td>pull requests of Dependabot</td><td>Merges the small updates once the required checks pass.</td></tr><tr><td><code>links.yml</code> « Links »</td><td>weekly</td><td>Reports dead links in the documentation.</td></tr><tr><td><code>wiki.yml</code> « Wiki »</td><td>push to <code>master</code> that changes the docs</td><td>Copies the documentation to the GitHub wiki. Never edit the wiki by hand.</td></tr></tbody></table>
 
 **Required before a merge:** `lint`, `test`, `build` and `rust`. This rule is a GitHub setting, not a file: read it in *Settings* › *Rules* or *Settings* › *Branches*. Read the other checks too, above all `webkit` and the e2e suite. They depend on public map servers and can fail without a fault in the code.
+
+<a id="ci-fails"></a>
+#### When a check fails
+
+Run the same command on your computer, correct, commit and push. If the log shows a network error, click *Re-run failed jobs* instead.
+
+<table class="wide"><thead><tr><th>Red job</th><th>What to do</th></tr></thead><tbody><tr><td><code>lint</code></td><td>Read which step is red. For <code>format:check</code>, run <code>npm run format</code>. For the others, see <a href="#before-push">Before each push</a>.</td></tr><tr><td><code>test</code></td><td>Run the file named after <code>FAIL</code> with <code>npx vitest run &lt;file&gt;</code>.</td></tr><tr><td><code>build</code></td><td>A type error, or a first screen over its budget. For the budget, load the new code with <code>import()</code> (<a href="#npm-vite">chunks</a>).</td></tr><tr><td><code>types-os</code> alone</td><td>Often two names that differ only by capitals, such as <code>VillageLights.tsx</code> and <code>villageLights.ts</code>. Windows confuses them. Rename one with <code>git mv</code>. <code>lint</code> finds only the pairs with the same extension.</td></tr><tr><td><code>rust</code></td><td>Run <code>cargo test --locked</code> in <code>src-tauri/</code>.</td></tr><tr><td><code>webkit</code>, <code>e2e</code></td><td>Run the job again once. If the same scenario fails, look at the screenshots of the e2e run, then run that scenario alone (<a href="#e2e">End-to-end tests</a>).</td></tr></tbody></table>
 
 <a id="release"></a>
 ### Release procedure
 
 The website follows `master`. A release adds a version number, a tag and the desktop installers. [docs/installers.md](Installers#building-the-installers) is the reference.
 
-A version number has three parts, X.Y.Z. A new patch version (Z) only corrects. A new minor version (Y) adds functions. A new major version (X) can break what worked before. The example below releases 1.7.0.
+A version number has three parts, X.Y.Z. A new patch version (Z) only corrects. A new minor version (Y) adds functions. A new major version (X) can break what worked before. The example below releases 1.8.0.
 
 1. **Start from an up-to-date `master` whose checks are green.**
 
@@ -1234,25 +1257,25 @@ A version number has three parts, X.Y.Z. A new patch version (Z) only corrects. 
    git switch master
    git pull
    npm ci
-   git switch -c release/1.7.0
+   git switch -c release/1.8.0
    ```
 
    The name must be `release/X.Y.Z`. With another name, no tag is created.
-2. **Put the new number in the five files.** `npm version 1.7.0 --no-git-tag-version` changes `package.json` and `package-lock.json`. Edit the other three by hand: `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, and the `openflyover` entry of `src-tauri/Cargo.lock`.
+2. **Put the new number in the five files.** `npm version 1.8.0 --no-git-tag-version` changes `package.json` and `package-lock.json`. Edit the other three by hand: `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, and the `openflyover` entry of `src-tauri/Cargo.lock`.
 
    No check compares the five files. List the places that hold the new number:
 
    *terminal*
 
    ```
-   git grep -n "1\.7\.0" -- package.json package-lock.json src-tauri/tauri.conf.json src-tauri/Cargo.toml src-tauri/Cargo.lock
+   git grep -n "1\.8\.0" -- package.json package-lock.json src-tauri/tauri.conf.json src-tauri/Cargo.toml src-tauri/Cargo.lock
    ```
 
    Each of the five files must appear, `package-lock.json` twice at its top. Other lines are packages that have the same number. Then run `cargo tree --locked` in `src-tauri/`. It fails if `Cargo.lock` and `Cargo.toml` disagree. Without Rust, the `rust` job of the pull request finds the same fault.
-3. **Name the version in `CHANGELOG.md`.** Rename `## Unreleased` to `## 1.7.0 (January 2027)`, with the current month.
-4. **Write the « Nouveautés » entry**, the window that presents a new version inside the app. Add a block at the top of `WHATS_NEW` in `src/ui/whatsNew.ts`, copied from the previous one. Set its `version` to `'1.7'`.
+3. **Name the version in `CHANGELOG.md`.** Rename `## Unreleased` to `## 1.8.0 (March 2027)`, with the current month.
+4. **Write the « Nouveautés » entry**, the window that presents a new version inside the app. Add a block at the top of `WHATS_NEW` in `src/ui/whatsNew.ts`, copied from the previous one. Set its `version` to `'1.8'`.
 
-   Name the texts after the version without its dot: `v17.<topic>.title` and `v17.<topic>.text`. Write them in the five `src/i18n/<lang>/news.ts`. The block reads them as `t('news.v17.<topic>.title')`.
+   Name the texts after the version without its dot: `v18.<topic>.title` and `v18.<topic>.text`. Write them in the five `src/i18n/<lang>/news.ts`. The block reads them as `t('news.v18.<topic>.title')`.
 
    Nothing reminds you of this step. Skip it for a version with corrections only.
 
@@ -1266,16 +1289,16 @@ A version number has three parts, X.Y.Z. A new patch version (Z) only corrects. 
    ```
    git status                                # lists the changed files: only those of the steps above
    git add -A                                # selects them all for the commit
-   git commit -m "chore(release): 1.7.0"
-   git push -u origin release/1.7.0
-   gh pr create --title "chore(release): 1.7.0" --body "Release 1.7.0"
+   git commit -m "chore(release): 1.8.0"
+   git push -u origin release/1.8.0
+   gh pr create --title "chore(release): 1.8.0" --body "Release 1.8.0"
    ```
 
    The e2e suite exports a real video on this branch. Wait for it.
-8. **Merge the pull request.** « Release tag » creates `v1.7.0`. « Desktop installers » then creates a draft release and builds.
+8. **Merge the pull request.** « Release tag » creates `v1.8.0`. « Desktop installers » then creates a draft release and builds.
 9. **Wait 15 to 30 minutes, then open the *Releases* page.** The workflow publishes the release once it holds an `.exe` file (Windows) and an `.AppImage` file (Linux). It does not wait for macOS.
 
-   If a build fails, open its run and click *Re-run failed jobs*. The macOS job adds its file to the release already published.
+   If the Windows or Linux build fails, the release stays a draft. Open the run and click *Re-run failed jobs*. The macOS job, run again, adds its file to the release already published.
 
    Verify: the release holds the `.exe`, `.msi`, `.AppImage`, `.deb` and `.dmg` files. With the update key set, it also holds `.sig` files and `latest.json`.
 
@@ -1287,7 +1310,7 @@ Dependabot is a GitHub service that watches for new versions of the packages. It
 
 - **Small updates** (minor and patch) merge by themselves when the required checks pass.
 - **Major versions and the `rendering` group** wait for you. The group holds three.js, the libraries around it and mediabunny. Check them as below, then merge.
-- **The patch release** follows. When a shipped package changed, « Release pull request » opens or updates a `release/X.Y.Z` pull request. Its version, changelog and licences are ready. Its checks do not start by themselves: close and reopen the pull request to start them, then merge.
+- **The patch release** follows. When a shipped package changed, « Release pull request » opens or updates a `release/X.Y.Z` pull request. Its version, changelog and licences are ready. It releases everything on `master`: with new functions there, make a minor version by hand instead. Its checks do not start by themselves: close and reopen the pull request to start them, then merge.
 
 « Release pull request » needs a setting of the repository: *Settings* › *Actions* › *General* › *Allow GitHub Actions to create and approve pull requests*.
 
@@ -1337,7 +1360,7 @@ An installed app looks for updates only when the user asks. It reads the latest 
 
 1. Open the release on GitHub, click *Edit*, tick *Set as a pre-release* and save. The app no longer offers it.
 2. Correct the fault on `master`.
-3. Release the next patch version, for example 1.7.1, with the procedure above. It reaches the copies already on the faulty version.
+3. Release the next patch version, for example 1.8.1, with the procedure above. It reaches the copies already on the faulty version.
 
 <a id="secrets"></a>
 ### Accounts and secrets
@@ -1563,7 +1586,7 @@ The model is `cloudShadows`, the checkbox « Ombres des nuages » of « Lumière
    ```
    export interface Settings {
      …
-     /** cast shadows of the clouds on the terrain */
+     /** cast shadows of the clouds on the terrain (atmosphere and weather or manual clouds only) */
      cloudShadows: boolean
      …
    }
@@ -1600,7 +1623,7 @@ The model is `cloudShadows`, the checkbox « Ombres des nuages » of « Lumière
    - `SETTING_CHECKS`: only if a value of the right type can still be wrong, a number out of range for example. Example: `exposureEv: (v) => v >= -4 && v <= 4`.
    - `SETTING_UPGRADES`: only if you add a field to a setting that is already an object. It fills the field in older files.
 
-   An older project without the setting takes the default. Leave `PROJECT_VERSION` as it is.
+   An older project without the setting takes the default. Leave `PROJECT_VERSION` as it is. If the new default changes the picture of older films, give the old value in `withLookOfItsTime`, in the same file.
 5. **Write its label in the five languages**, in `src/i18n/<lang>/light.ts`:
 
    *src/i18n/fr/light.ts*
@@ -1643,10 +1666,9 @@ The model is `cloudShadows`, the checkbox « Ombres des nuages » of « Lumière
 
    - Presets: put the name in its family of `PRESET_SCOPE_KEYS` (`src/project/presets.ts`), so that a preset saves it. Leave out what belongs to one outing.
    - Search: add the label key to `also` in the section's entry of `src/ui/searchSections.ts`, so that Ctrl+K finds it.
+9. **Document it.** Add the name to the table « Settings » of [docs/project-format.md](Project-format#settings) and a line to the page of `docs/architecture/` for its domain. The user guides and the changelog are in the [five checks](#recipes) above.
 
 **Verify.** Run `npx vitest run src/state src/project src/i18n src/scene/TerrainLayer.test.tsx`. In the app, change the setting and see its effect. Press Ctrl+Z: the previous value returns. Save the project, reload the page, open the file: the value is kept.
-
-**To change the default of an existing setting**, also read `withLookOfItsTime` in `src/project/document.ts`. It keeps the look of older projects.
 
 **To rename a setting or change its type**, follow [docs/project-format.md](Project-format#changing-the-format): older files need a conversion, called a migration.
 
@@ -1746,7 +1768,7 @@ A widget is one element of the [overlay](#d-overlay). Preview and export call th
 
    - an interface that extends `Sized`, which brings `enabled`, the anchor and the size;
    - its key in `OverlaySettings` and its default in `DEFAULT_OVERLAY`, with `enabled: false`;
-   - its key in `OVERLAY_ADDED_KEYS`, so that older projects load with the default;
+   - its key in `OVERLAY_ADDED`, with the value that older projects get;
    - its key in `PLACED_WIDGETS` (it can be moved) and `STYLED_WIDGETS` (it can have its own colours);
    - its check in `isValidOverlay`.
 2. **Prepare its data** in `src/overlay/data.ts`. `prepareOverlayTrack` computes once per track, `overlayFrameAt` once per frame. Skip this step if `OverlayFrame` already holds what you need.
@@ -1754,10 +1776,43 @@ A widget is one element of the [overlay](#d-overlay). Preview and export call th
 4. **Call it** in `collect`, inside `drawOverlay` (`src/overlay/compose.ts`), beside the line of the mini-map. The styles with a fixed layout draw their widgets in `src/overlay/structures.ts`. A new widget works in them without a change there.
 5. **Add its group** to `src/ui/OverlayPanel.tsx`: copy the `WidgetGroup` of the mini-map. Complete `WIDGET_FONTS` in the same file.
 6. **Add its texts** to the five `src/i18n/<lang>/overlay.ts`.
-7. **Declare its movement**, only if it moves while the film is stopped: add its state to `overlayKey` in `src/export/ExportController.tsx`. Otherwise the export repeats the same image.
+7. **Declare its movement**, only if it moves while the film is stopped: add its state to `overlayTimedState` in `src/overlay/draw.ts`. Otherwise the export repeats the same image.
 8. **Extend the tests** `src/overlay/draw.test.ts` and `src/overlay/settings.test.ts`. Then rewrite the reference projects as in step 3 of [Add a setting](#recipe-setting).
 
 **Verify.** Run `npx vitest run src/overlay src/project`. Turn the widget on in « Habillage ». Look at it in 16:9 and 9:16, in two styles, at its smallest and largest size. Open an older project: it loads without a warning. Export and compare with the preview.
+
+<a id="recipe-look"></a>
+### Add a look or a colour harmony
+
+Both are a row in a table. The panel shows it by itself, and the project file does not change.
+
+#### A look (« Ambiance »)
+
+1. Add an entry to `LOOKS` in `src/scene/looks.ts`. Start from `...NEUTRAL` and give the sun, the clouds, the snow and the colours. `sun` is a moment of the day, not an hour.
+2. Add its name, `looks.<id>`, to the five `src/i18n/<lang>/light.ts`.
+
+**Verify.** Run `npx vitest run src/scene/looks.test.ts`. Apply the look in summer and in winter: the track stays readable.
+
+#### A harmony (« Harmonie de couleurs »)
+
+1. In `src/core/harmonies.ts`, add the id to `HarmonyId` and a row to `HARMONIES`: six line colours, the halo, the marker and the overlay. A line colour belongs to one harmony only, because `linesOf` finds the harmony from it.
+2. Add its name, `harmony.<id>`, to the five `src/i18n/<lang>/overlay.ts`.
+
+**Verify.** Run `npx vitest run src/project/harmony.test.ts`. It checks the contrasts.
+
+<a id="recipe-tool"></a>
+### Add a track tool
+
+A tool is a [pure function](#state) and a panel. The model is `simplify`.
+
+1. Write the function in `src/import/tools/<name>.ts`. It receives the segments of the track and returns new ones, or the same array when it has nothing to do. Never modify a point: copy it.
+2. Add the id to `TOOL_IDS` in `src/import/tools/common.ts`. Then `npm run typecheck` lists the tables to complete, there and in `src/ui/TrackTools.tsx`. `INVALIDATED` names the figures corrected by hand that the tool makes wrong.
+3. Write the panel in `src/ui/TrackTools.tsx`, around `ToolFrame`. Copy `SimplifyDialog`. `ToolFrame` brings the preview, the figures and « Appliquer ».
+4. If the tool removes a stretch or reverses the track, say so in `anchors`, so that the film follows. If it reads the times, add it to `NEEDS_TIMES`.
+5. Add `tools.<id>.name` and `tools.<id>.hint` to the five `src/i18n/<lang>/track.ts`.
+6. Extend `src/import/tools/tools.test.ts`, and the list of ids in `src/ui/TrackTools.test.tsx`.
+
+**Verify.** Run `npx vitest run src/import src/ui/TrackTools.test.tsx`. Apply the tool to a film with a stop: the stop keeps its place on the ground.
 
 <a id="recipe-export"></a>
 ### Add an export format
@@ -1928,6 +1983,18 @@ The words of the project, each with its French label in the interface. [Part 3](
 #### Widget
 
 One element of the overlay: counters, profile, mini-map.
+
+#### Look
+
+« Ambiance »: a set of values for the light, the sky and the colours.
+
+#### Harmony
+
+« Harmonie de couleurs »: a set of colours for the tracks, the marker, the labels and the overlay.
+
+#### Stage
+
+« Étape »: one of several tracks flown one after the other.
 
 #### Preset
 
