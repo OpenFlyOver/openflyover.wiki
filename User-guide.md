@@ -322,7 +322,7 @@ Two questions set the flyover camera: its motion and its height.
 </details>
 
 - The "Ouverture" panel holds the opening title and the camera shot.
-- The "Clôture" panel holds the closing card and the closing shot.
+- The "Clôture" panel holds the end of the film and the closing shot. "Fin du film" chooses between "Carte" (card) and "Profil" (profile): [see the details](#overlay-card-options).
 - "Hauteur", "Distance", "Inclinaison", "Cap", "Marge haute" and the capture are in the "Cadrage" (framing) row.
 - "Modifier", in "Survol" › "Durée et rythme", opens the same panel.
 
@@ -647,6 +647,7 @@ The overlay draws on the film the titles, the counters, the profile, the minimap
 - On the preview, the white dot at the corner of an element changes its size. The profile and the legend have no size.
 - An element keeps the same place in every format. The overlay adapts by itself: an element that touches another is shifted, then shrunk.
 
+<a id="overlay-card-options"></a>
 ### Options of the opening title and the closing card
 
 <details><summary>Show the details (6 rows)</summary>
@@ -655,6 +656,8 @@ The overlay draws on the film the titles, the counters, the profile, the minimap
 
 </details>
 
+- "Fin du film" (film end), at the top of the "Clôture" panel, chooses "Carte" (card) or "Profil" (profile). With "Profil", the track leaves the relief and becomes the elevation profile, under the name and the figures.
+- "Profil" needs a track with elevation and a closing shot of 3 s or more. Without them, the film ends on the card. A film saved before this setting keeps its card.
 - <kbd>Del</kbd> turns the card off. Its switch in "Habillage" brings it back with its settings.
 
 ### Options of the 3D labels
