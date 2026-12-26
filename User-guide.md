@@ -321,7 +321,7 @@ Two questions set the flyover camera: its motion and its height.
 
 </details>
 
-- The "Ouverture" panel holds the opening title and the camera shot.
+- The "Ouverture" panel holds the start of the film, the opening title and the camera shot. "Début du film" chooses between "Carte", "Horizon" and "Relief": [see the details](#film-start-options).
 - The "Clôture" panel holds the end of the film and the closing shot. "Fin du film" chooses between "Carte" (card) and "Profil" (profile): [see the details](#overlay-card-options).
 - "Hauteur", "Distance", "Inclinaison", "Cap", "Marge haute" and the capture are in the "Cadrage" (framing) row.
 - "Modifier", in "Survol" › "Durée et rythme", opens the same panel.
@@ -646,6 +646,16 @@ The overlay draws on the film the titles, the counters, the profile, the minimap
 - The opening title and the closing card show even when the overlay is off. So do the texts and photos of the timeline.
 - On the preview, the white dot at the corner of an element changes its size. The profile and the legend have no size.
 - An element keeps the same place in every format. The overlay adapts by itself: an element that touches another is shifted, then shrunk.
+
+<a id="film-start-options"></a>
+### Start of the film
+
+"Début du film" (film start), at the top of the "Ouverture" panel, has three choices.
+
+- "Carte" (card): the opening title, over the camera shot of your choice. New and saved films start this way.
+- "Horizon": the title rises behind the mountains, then the camera goes to the start. The sky is clear while the title shows. This needs relief around the start.
+- "Relief": the film starts on the IGN map, seen from above. The track draws itself, the photo replaces the map and the mountains rise. This works for tracks in France.
+- A choice that cannot be used is greyed, with the reason. A film that had it starts with "Carte".
 
 <a id="overlay-card-options"></a>
 ### Options of the opening title and the closing card
