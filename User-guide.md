@@ -653,8 +653,8 @@ The overlay draws on the film the titles, the counters, the profile, the minimap
 "Début du film" (film start), at the top of the "Ouverture" panel, has three choices.
 
 - "Carte" (card): the opening title, over the camera shot of your choice. New and saved films start this way.
-- "Horizon": the title rises behind the mountains, then the camera goes to the start. The sky is clear while the title shows. This needs relief around the start.
-- "Relief": the film starts on the IGN map, seen from above. The track draws itself, the photo replaces the map and the mountains rise. This works for tracks in France.
+- "Horizon": the title rises behind the mountains, then the camera goes to the start. The sky is clear while the title shows. "Police" chooses the font of the title. This needs relief around the start.
+- "Relief": the film starts on the IGN map, seen from above. The track draws itself, the photo replaces the map and the mountains rise, under the sun of the flight. This works for tracks in France.
 - A choice that cannot be used is greyed, with the reason. A film that had it starts with "Carte".
 
 <a id="overlay-card-options"></a>
