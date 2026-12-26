@@ -740,6 +740,7 @@ The export drawer makes a video, a picture, a poster or several files at once.
 
 - Poster: several tracks each keep their colour. "Carte à plat" gives a map seen from above.
 - Poster: "Vue 3D" chooses "Vue d'ensemble" (overview) or "Vue actuelle de la caméra" (current view).
+- Poster: "Journée entière" (full day) lights the view from dawn, on the left, to evening, on the right, under a clear sky. "Vue d'ensemble" then looks south. The export takes longer.
 - For the current view, place the camera by hand first.
 - Sequence: no held frame at the start or the end. If you cancel, the frames written stay. ProRes is not offered.
 - One film per track: texts, photos and videos are not carried over, the music is.
