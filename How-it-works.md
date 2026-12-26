@@ -179,7 +179,7 @@ Tauri wraps a website in a native window that uses the system's own web engine (
 
 Tests are small programs that check the code automatically. Unit tests call one module with known inputs and compare the answer. End-to-end (e2e) tests start the real app in a browser without a window and click through it like a user.
 
-**Here:** Vitest runs about 4,270 unit tests in 252 files, in Node, with a simulated browser called jsdom for the files that need one (the interface components included). `npm run e2e` drives the app in headless Chromium with puppeteer-core, through 20 scenarios. `cargo test` checks the Rust code.
+**Here:** Vitest runs about 4,350 unit tests in 256 files, in Node, with a simulated browser called jsdom for the files that need one (the interface components included). `npm run e2e` drives the app in headless Chromium with puppeteer-core, through 20 scenarios. `cargo test` checks the Rust code.
 
 #### Linting
 
@@ -296,7 +296,7 @@ The camera is a **pure function** of progress, film time, settings and terrain h
 
 Where
 
-`path.ts` (the track as a measurable path), `camera.ts` and `cameraSettings.ts` (flight camera), `filmCamera.ts` (opening and closing shots, stops, framings), `pacing.ts`, `climbs.ts` (climbs, categories 4 to HC), `filmAudit.ts` (replays a film to measure the camera), `sun.ts`, `race.ts` (ghost race), `trackColor.ts` (track colored by speed, slope…).
+`path.ts` (the track as a measurable path), `camera.ts` and `cameraSettings.ts` (flight camera), `filmCamera.ts` (opening and closing shots, stops, framings), `openingStyle.ts` (the title behind the mountains, the map that becomes the relief), `profileEnding.ts` (the track that becomes the elevation profile at the end), `pacing.ts`, `climbs.ts` (climbs, categories 4 to HC), `filmAudit.ts` (replays a film to measure the camera), `sun.ts`, `race.ts` (ghost race), `trackColor.ts` (track colored by speed, slope…).
 
 Tested
 
@@ -393,7 +393,7 @@ src/export/ · src/poster/ · src/ui/ExportPanel.tsx
 
 Does
 
-Produces the film (MP4 or WebM in 16:9, 9:16, 1:1, 4:5 or 21:9, from 720p to 4K, at 24, 30 or 60 fps), a still image (PNG or JPEG), the overlay alone on a transparent background, a folder of numbered PNG images (one per frame, for an editing application), several formats in one go, one film per track of a folder, and a printable poster (A4 or A3 at 300 dpi, or square).
+Produces the film (MP4 or WebM in 16:9, 9:16, 1:1, 4:5 or 21:9, from 720p to 4K, at 24, 30 or 60 fps), a still image (PNG or JPEG), the overlay alone on a transparent background, a folder of numbered PNG images (one per frame, for an editing application), several formats in one go, one film per track of a folder, a 12 s loop around the track from dawn to evening, and a printable poster (A4 or A3 at 300 dpi, or square).
 
 Key idea
 
@@ -401,7 +401,7 @@ Because every frame is computed from progress and film time, the export simply w
 
 Where
 
-`ExportController.tsx` (runs a request), `schedule.ts` (frames, sizes), `capture.ts` (waiting, composing), `encoder.ts` (WebCodecs + mediabunny), `nativeEncoder.ts` (ffmpeg on Linux desktop), `store.ts`, `batch.ts` (several formats, one film per track), `cliRender.ts`, `sequenceEncoder.ts` (image sequence), `history.ts` (render times); `src/film/loudness.ts`; `src/poster/`.
+`ExportController.tsx` (runs a request), `schedule.ts` (frames, sizes), `capture.ts` (waiting, composing), `encoder.ts` (WebCodecs + mediabunny), `nativeEncoder.ts` (ffmpeg on Linux desktop), `store.ts`, `batch.ts` (several formats, one film per track), `dayLoop.ts` (the loop), `dayMix.ts` (the poster lit from dawn to evening), `dayView.ts` (the camera of both), `cliRender.ts`, `sequenceEncoder.ts` (image sequence), `history.ts` (render times); `src/film/loudness.ts`; `src/poster/`.
 
 Tested
 

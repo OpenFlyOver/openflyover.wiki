@@ -242,7 +242,7 @@ A template sets the duration, the camera, the titles and the export format in on
 2. Click one of the three cards.
 3. Click "Appliquer". "Annuler" in the message puts everything back.
 
-<table class="wide"><thead><tr><th>Template</th><th>Format</th><th>Content</th></tr></thead><tbody><tr><td>"Court 30 s"</td><td>9:16, for Reels, TikTok, Shorts</td><td>Title with the name and the date. Closing card with three figures: distance, ascent, highest point.</td></tr><tr><td>"Standard 1 min"</td><td>16:9, for YouTube HD</td><td>Title, counters, one card per day or per stage, closing card with four figures.</td></tr><tr><td>"Long 1 min 30"</td><td>16:9, for YouTube HD</td><td>Title, counters, day or stage cards, closing card.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Template</th><th>Format</th><th>Content</th></tr></thead><tbody><tr><td>"Court 30 s"</td><td>9:16, for Reels, TikTok, Shorts</td><td>Title with the name and the date. At the end, three figures: distance, ascent, highest point.</td></tr><tr><td>"Standard 1 min"</td><td>16:9, for YouTube HD</td><td>Title, counters, one card per day or per stage, four figures at the end.</td></tr><tr><td>"Long 1 min 30"</td><td>16:9, for YouTube HD</td><td>Title, counters, day or stage cards, four figures at the end.</td></tr></tbody></table>
 
 - All three start from the "Cinéma" motion, the "Drone haut" height and the "Cinéma" overlay.
 - In 16:9, the camera is tilted at 18°.
@@ -532,7 +532,7 @@ The timeline carries the shots, the stops, the texts, the media and the music of
 
 <details><summary>Show the details (7 rows)</summary>
 
-<table class="wide"><thead><tr><th>Setting</th><th>What it changes</th></tr></thead><tbody><tr><td>"Caméra pendant l'arrêt"</td><td>"Comme le film" (like the film), "Tour lent" (slow turn), "Vue large" (wide view), "Fixe" (still), "Panorama 360°" or "Vue du sommet" (view from the summit).</td></tr><tr><td>"Panorama 360°"</td><td>A full turn that shows the labels of the landmarks displayed. Allow 10 seconds or more.</td></tr><tr><td>"Vue du sommet"</td><td>The camera comes down above the point, looks around the horizon, then resumes the flight. The summits in view are named, up to 40 km away, when "Repères" is on. The stop is lengthened to 30 seconds.</td></tr><tr><td>"Tour d'horizon"</td><td>For "Vue du sommet". The coloured sector of the compass, north up, is the part of the horizon the camera looks at, from 30° to 360°, clockwise. The two handles set the start and the end (the end has an arrow); drag the sector to change its direction. The dots around it are the main summits: point at one or touch it to read its name. "Vue actuelle" (current view) centres the sector on the direction of the 3D view, "Tour complet" (full turn) or a double click brings 360° back. The duration of the stop does not change.</td></tr><tr><td>"Inclinaison"</td><td>From −40° to +40°: lowers or raises the camera during the stop. Not for "Vue du sommet", which looks at the horizon.</td></tr><tr><td>"Arrêts automatiques"</td><td>In "Options du film". Unticked by default. Stops at passes, summits and records, at most one per 15 s of film.</td></tr><tr><td>"Aussi aux lieux traversés"</td><td>Unticked by default. Adds villages, huts, lakes, waterfalls and viewpoints. Passes and summits come first.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Setting</th><th>What it changes</th></tr></thead><tbody><tr><td>"Caméra pendant l'arrêt"</td><td>"Comme le film" (like the film), "Tour lent" (slow turn), "Vue large" (wide view), "Fixe" (still), "Panorama 360°" or "Vue du sommet" (view from the summit).</td></tr><tr><td>"Panorama 360°"</td><td>A full turn that shows the labels of the landmarks displayed. Allow 10 seconds or more.</td></tr><tr><td>"Vue du sommet"</td><td>The camera comes down above the point, looks around the horizon, then resumes the flight. The summits in view are named, up to 40 km away, when "Repères" is on. The stop is lengthened to 30 seconds.</td></tr><tr><td>"Tour d'horizon"</td><td>For "Vue du sommet". The coloured sector of the compass, north up, is the part of the horizon the camera looks at, from 30° to 360°, clockwise. The two handles set the start and the end (the end has an arrow); drag the sector to change its direction. The dots around it are the main summits in sight: point at one or touch it to read its name. "Vue actuelle" (current view) centres the sector on the direction of the 3D view, "Tour complet" (full turn) or a double click brings 360° back. The duration of the stop does not change.</td></tr><tr><td>"Inclinaison"</td><td>From −40° to +40°: lowers or raises the camera during the stop. Not for "Vue du sommet", which looks at the horizon.</td></tr><tr><td>"Arrêts automatiques"</td><td>In "Options du film". Unticked by default. Stops at passes, summits and records, at most one per 15 s of film.</td></tr><tr><td>"Aussi aux lieux traversés"</td><td>Unticked by default. Adds villages, huts, lakes, waterfalls and viewpoints. Passes and summits come first.</td></tr></tbody></table>
 
 </details>
 
@@ -666,7 +666,7 @@ The overlay draws on the film the titles, the counters, the profile, the minimap
 
 </details>
 
-- "Fin du film" (film end), at the top of the "Clôture" panel, chooses "Carte" (card) or "Profil" (profile). With "Profil", the track leaves the relief and becomes the elevation profile, under the name and the figures.
+- "Fin du film" (film end), at the top of the "Clôture" panel, chooses "Carte" (card) or "Profil" (profile). With "Profil", the track leaves the relief and becomes the elevation profile, under the name and the figures. The panel then keeps the texts, the figures, the colours and the fonts; the other settings come back with "Carte".
 - "Profil" needs a track with elevation and a closing shot of 3 s or more. Without them, the film ends on the card. A film saved before this setting keeps its card.
 - <kbd>Del</kbd> turns the card off. Its switch in "Habillage" brings it back with its settings.
 
@@ -740,7 +740,7 @@ The export drawer makes a video, a picture, a poster or several files at once.
 </details>
 
 - The frames kept stay three days in the private storage of the browser. Resuming starts two seconds at most before the stop.
-- No resuming without this storage, nor for the desktop app with ffmpeg, the frame sequence and the overlay alone.
+- No resuming without this storage, nor for the desktop app with ffmpeg, the frame sequence and the overlay alone. A "Boucle" resumes after an error, not after the app was closed.
 - After an interruption, the next start says so. "Détails" opens the "Rapport de diagnostic".
 
 ### Other outputs
@@ -1045,7 +1045,7 @@ The mode sets how many settings are shown. It is chosen on first run, then in "R
 - The search (<kbd>Ctrl+K</kbd>) also finds hidden sections and the settings of the export drawer.
 - "Débutant" only has "Mon film", "Projet" and "Réglages": see [Make your first film](#first).
 
-<table class="wide"><thead><tr><th>Tab</th><th>"Confirmé" (intermediate)</th><th>"Expert" adds</th></tr></thead><tbody><tr><td>Trace</td><td>List of tracks, line, marker, "Prévoir la sortie", "Corriger les chiffres", track tools.</td><td>Advanced options and marker keyframes.</td></tr><tr><td>Carte</td><td>Terrain exaggeration, choice of imagery, water, forests, landmarks, 3D labels.</td><td>Date and detail of the pictures, terrain source, terrain clean-up, label keyframes.</td></tr><tr><td>Météo, Lumière</td><td>Look, weather of the outing, clouds, snow, sun, days and nights, colours.</td><td>Rain and haze, atmosphere, cloud shadows, night brightness.</td></tr><tr><td>Survol</td><td>Automatic film, motion, height, duration, distance, tilt, transitions.</td><td>Aim, lead, smoothings.</td></tr><tr><td>Objectif</td><td>Hidden.</td><td>The lens effects.</td></tr><tr><td>Habillage</td><td>Style, colour harmony, titles, counters, profile, minimap, weather, logo, text.</td><td>Forced colours and fonts, credits.</td></tr><tr><td>Timeline</td><td>Texts, media, music, shots, speed, play area.</td><td>Stages, keyframe tracks, marker.</td></tr><tr><td>Export</td><td>Platforms, format, resolution, frames per second, quality, several formats, poster.</td><td>Encoding, PNG sequence, overlay alone, direct writing.</td></tr></tbody></table>
+<table class="wide"><thead><tr><th>Tab</th><th>"Confirmé" (intermediate)</th><th>"Expert" adds</th></tr></thead><tbody><tr><td>Trace</td><td>List of tracks, line, marker, "Prévoir la sortie", "Corriger les chiffres", track tools.</td><td>Advanced options and marker keyframes.</td></tr><tr><td>Carte</td><td>Terrain exaggeration, choice of imagery, water, forests, landmarks, 3D labels.</td><td>Date and detail of the pictures, terrain source, terrain clean-up, label keyframes.</td></tr><tr><td>Météo, Lumière</td><td>Look, weather of the outing, clouds, snow, sun, days and nights, colours.</td><td>Rain and haze, atmosphere, cloud shadows, night brightness.</td></tr><tr><td>Survol</td><td>Automatic film, motion, height, duration, distance, tilt, transitions.</td><td>Aim, lead, smoothings.</td></tr><tr><td>Objectif</td><td>Hidden.</td><td>The lens effects.</td></tr><tr><td>Habillage</td><td>Style, colour harmony, titles, counters, profile, minimap, weather, logo, text.</td><td>Forced colours and fonts, credits.</td></tr><tr><td>Timeline</td><td>Texts, media, music, shots, speed, play area.</td><td>Stages, keyframe tracks, marker.</td></tr><tr><td>Export</td><td>Platforms, format, resolution, frames per second, quality, loop, several formats, poster.</td><td>Encoding, PNG sequence, overlay alone, direct writing.</td></tr></tbody></table>
 
 <a id="privacy"></a>
 ## Reference: data and licences
@@ -1055,7 +1055,7 @@ The mode sets how many settings are shown. It is chosen on first run, then in "R
 - Exported videos, pictures and posters carry the credits of the sources.
 - "Discrets": the names of the sources in small capitals in a corner. "Complets": the whole sentence.
 - "À la fin seulement" (at the end only): nothing during the film, except Open-Meteo while the weather is shown, and Esri.
-- The film always ends with the full credits, under the closing card. The poster carries them in full.
+- The film always ends with the full credits, under the closing card or the profile. The poster carries them in full.
 - Mapterhorn and OpenStreetMap ask for a link to their page: "Copier les crédits" provides it for the description of the video.
 - Full sources and licences: "À propos et mises à jour", and the [data sources](Data-sources#attributions-licenses-and-offline-use).
 

@@ -198,7 +198,7 @@ Git records the history of the files. GitHub hosts the shared copy at `github.co
 - **Push**: to send your commits to GitHub.
 - **Pull request**: a page on GitHub that proposes to add a branch to `master`. It shows the changes and the results of the checks.
 - **Merge**: to add the changes of a branch to another one. `CONTRIBUTING.md` asks for a squash merge, which turns the pull request into a single commit. The history also holds merge commits, which keep each commit of the branch.
-- **Tag**: a permanent name for one commit. `v1.7.0` names the commit of version 1.7.0.
+- **Tag**: a permanent name for one commit. `v1.8.0` names the commit of version 1.8.0.
 
 <table class="wide"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>git status</code></td><td>Shows the current branch and the files you changed.</td></tr><tr><td><code>git switch master</code></td><td>Goes to the branch <code>master</code>. The files on disk change to match it.</td></tr><tr><td><code>git switch -c fix/label</code></td><td>Creates the branch <code>fix/label</code> from the current one and goes to it.</td></tr><tr><td><code>git pull</code></td><td>Downloads the new commits of the current branch from GitHub and adds them to yours.</td></tr><tr><td><code>git add src/main.tsx</code></td><td>Selects a changed file for the next commit. <code>git add -A</code> selects all of them.</td></tr><tr><td><code>git commit -m "message"</code></td><td>Records the selected changes on your machine.</td></tr><tr><td><code>git push -u origin fix/label</code></td><td>Sends the branch to GitHub, whose short name is <code>origin</code>. Later pushes of this branch need only <code>git push</code>.</td></tr></tbody></table>
 
@@ -721,6 +721,11 @@ Up to four [workers](#workers) turn the tiles into meshes. The page builds a til
 
 The browser keeps recent tiles in its own cache. The app stores tiles on the device for an offline pack, a set the user downloads for one area. `planOfflineTiles` lists the tiles, `offlinePolicy` applies the limits of each source, and `startPackDownload` fetches them. The tile fetcher reads the packs before the network.
 
+<a id="d-imagery"></a>
+#### Colours of the photos
+
+« Couleurs de l’imagerie » changes the photos only, not the sky or the track. `src/terrain/imageryGrading.ts` holds the values, `src/terrain/imageryGradingShader.ts` applies them on the graphics card. The IGN photos lie under a grey veil: `imageryIgn`, in the second file, takes it off before the sliders.
+
 **Rule**
 
 Every tile request goes through a tile fetcher. A direct `fetch` ignores the limits, the packs and the retries.
@@ -737,6 +742,7 @@ Every tile request goes through a tile fetcher. A direct `fetch` ignores the lim
 
 - For a new source, read its terms of use, then follow [Add a data source](#recipe-source).
 - To change the level of detail, start from `DEFAULT_ERROR_TARGET_PX` in `engine.ts`. A lower value loads more tiles.
+- To correct the IGN photos again, change the numbers of `imageryIgn`. The method that gave them is in [Imagery colours](Architecture-atmosphere#imagery-colours--couleurs-de-limagerie-).
 
 <a id="d-data"></a>
 ### Landmarks, boundaries and weather
@@ -774,6 +780,8 @@ The sun takes the recorded time of the point under the marker (`sunDateAt`, `src
 
 At night, `src/scene/villageLightPoints.ts` computes the lights of the villages from the landmarks already loaded, and `src/scene/VillageLights.tsx` draws them.
 
+By day, far ranges fade into the colour of the sky behind them. `src/scene/cloudShaders.ts` adds this haze to the atmosphere (`patchAerosolHaze`). It has no setting.
+
 « Ambiance », at the top of « Lumière », sets the sun, the sky, the snow and the colours in one click. Each look is a row of `LOOKS` (`src/scene/looks.ts`). It only writes existing settings.
 
 **Rule**
@@ -791,6 +799,7 @@ A data service may fail without stopping the app. The film plays without its dat
 **How to modify**
 
 - To add or replace an Overpass server, edit `OVERPASS_ENDPOINTS`, then add it to the CSP (see [Security model](#rust-security)).
+- To make the distance clearer or hazier, change `AEROSOL_EXTINCTION` in `cloudShaders.ts`.
 - For a new look, follow [Add a look or a colour harmony](#recipe-look).
 - To add a kind of landmark, start from `OsmKind` in `overpass.ts`. The type check then lists the places to complete.
 
@@ -821,6 +830,16 @@ A marker keyframe has two transitions: a cross-fade by default, or « Coupe fran
 
 `filmExtent` (`src/export/schedule.ts`) turns it into the interval to export, and `buildFrameTimes` keeps the frames inside it. `filmSoundtrack` (`src/export/soundtrack.ts`) mixes the sound from the start of the film, then cuts it. « Un film par trace » ignores the play area.
 
+<a id="d-opening"></a>
+#### The start of the film
+
+« Début du film » chooses the title card, « Horizon » (the title rises behind the mountains) or « Relief » (the IGN map becomes the relief). `src/flyover/openingStyle.ts` holds the moves. `src/scene/openingPlan.ts` finds the place of the title and prepares the map, once. `src/scene/OpeningScene.tsx` draws both. When one cannot be played (flat country, track outside France, map not loaded), the film starts on the card.
+
+<a id="d-ending"></a>
+#### The end of the film
+
+« Fin du film » chooses the closing card or « Profil », where the line of the track leaves the relief and becomes the elevation profile. `src/flyover/profileEnding.ts` says when it plays and where each point of the line goes. `src/scene/ProfileLine.tsx` draws the line, and the overlay draws the title, the figures and the area under the profile. A track without elevation, or a closing shot under 3 seconds, ends on the card.
+
 **Rule**
 
 Anchor to metres what belongs to a place, and to seconds what belongs to the film. Adding a stop shifts every later time.
@@ -835,6 +854,8 @@ Anchor to metres what belongs to a place, and to seconds what belongs to the fil
 **How to modify**
 
 - For a new element, add its type and its check to `model.ts`, its effect to `clock.ts` and its edits to `timeline.ts`. Then draw it in `src/ui/timeline/`.
+- To change the timing of « Horizon » or « Relief », start from the constants at the top of `openingStyle.ts`, in seconds of a 7-second opening. `LOWEST_CREST_DEG`, in `openingPlan.ts`, says how low a skyline may be for « Horizon ».
+- To change the ending « Profil », start from the constants at the top of `profileEnding.ts`: its length, and `PROFILE_BACKDROP`, the share of its light the relief keeps behind the profile.
 - For a new keyframed setting, follow [Add a keyframed setting](#recipe-key).
 
 <a id="d-flyover"></a>
@@ -852,7 +873,9 @@ Anchor to metres what belongs to a place, and to seconds what belongs to the fil
 <a id="d-summit"></a>
 #### View from the summit
 
-The stop camera `sommet`, « Vue du sommet », is computed in `filmCamera.ts` (`SUMMIT_EYE_M`, `SUMMIT_MOVE_S`).
+The stop camera `sommet`, « Vue du sommet », is computed by `summitView` in `filmCamera.ts` (`SUMMIT_EYE_M`, `SUMMIT_MOVE_S`).
+
+« Tour d’horizon » sets the part of the horizon it looks at: `turnDeg` degrees clockwise from the bearing `fromDeg`. `src/ui/SummitDial.tsx` draws the compass and `moveSweep` (`src/film/timeline.ts`) works out the angles. Its dots are the summits in sight: `summitsInSight` (`src/scene/labelModel.ts`) applies the rule of the 3D labels, and `src/scene/Labels.tsx` puts the result in `useSkylineStore`.
 
 `syncSkylines` (`src/osm/skyline.ts`) finds the names of the summits up to 40 km away, from IGN and OpenStreetMap. It caches them for 30 days. The project does not store them, so an export without network may lack them.
 
@@ -870,6 +893,7 @@ Never compute the camera from its previous position. Otherwise the film changes 
 **How to modify**
 
 - For a new stop camera, add it to `STOP_CAMERAS`, give its path in `filmCamera.ts` and its label in `src/i18n/`.
+- To change the compass, start from the constants at the top of `SummitDial.tsx`: its size, the number of dots and the angle between them. The smallest and largest sectors are `SUMMIT_TURN_RANGE` in `src/film/model.ts`.
 - Run `npx vitest run src/flyover` after any change to the camera. The audit tests replay reference films.
 
 <a id="d-scene"></a>
@@ -946,10 +970,15 @@ The export renders the film frame by frame, not in real time. `runExport` (`src/
 
 `createExportEncoder` (`src/export/nativeEncoder.ts`) picks the encoder. `encoder.ts` uses [WebCodecs](#webcodecs). `nativeEncoder.ts` sends the images to ffmpeg, in the desktop app without WebCodecs (Linux). `sequenceEncoder.ts` writes PNG images. All three offer the same functions.
 
+<a id="d-day"></a>
+#### « Boucle » and « Journée entière »
+
+Both show the light of a whole day, under a clear sky. « Boucle » is a clip of 12 seconds that repeats without a cut: `src/export/dayLoop.ts` gives the light and the camera at each moment, and `renderFilm` renders it like a film. « Journée entière » is a choice of the poster: the view is rendered at five hours, and `src/export/dayMix.ts` mixes the images from left to right. `src/export/dayView.ts` chooses where the camera stands, for both.
+
 <a id="d-queue"></a>
 #### Resume, series and queue
 
-- **Resume.** The web export saves the encoded images on the device as it goes (`src/export/resume/`). After a crash or a closed tab, the app offers to continue within 3 days. Drafts, extracts, PNG images, ffmpeg exports, series and the queue have no resume.
+- **Resume.** The web export saves the encoded images on the device as it goes (`src/export/resume/`). After a crash or a closed tab, the app offers to continue within 3 days. Drafts, extracts, PNG images, ffmpeg exports, series and the queue have no resume. A « Boucle » can resume after an error, not after the app was closed.
 - **Series.** `batch.ts` renders several formats, and `trackFilms.ts` renders one film per track.
 - **Queue.** `queue.ts` stores each job with its whole project, so a later change does not alter it. On the desktop, the queue can run in its own window (`renderWindow.ts`).
 
@@ -968,6 +997,7 @@ Call `createWritableFile` in the click handler, before any `await`. A browser op
 
 **How to modify**
 
+- To change the length of the loop, edit `LOOP_S` in `dayLoop.ts`. The heights and distances the camera may take are the constants of `dayView.ts`. The hours of the poster are in `fullDayHours` (`dayMix.ts`).
 - For a new format, follow [Add an export format](#recipe-export).
 - After a change to `renderFilm`, export a short film with « Brouillon rapide », then an extract. Then cancel an export.
 
@@ -1247,7 +1277,7 @@ Run the same command on your computer, correct, commit and push. If the log show
 
 The website follows `master`. A release adds a version number, a tag and the desktop installers. [docs/installers.md](Installers#building-the-installers) is the reference.
 
-A version number has three parts, X.Y.Z. A new patch version (Z) only corrects. A new minor version (Y) adds functions. A new major version (X) can break what worked before. The example below releases 1.8.0.
+A version number has three parts, X.Y.Z. A new patch version (Z) only corrects. A new minor version (Y) adds functions. A new major version (X) can break what worked before. The example below releases 1.9.0.
 
 1. **Start from an up-to-date `master` whose checks are green.**
 
@@ -1257,11 +1287,11 @@ A version number has three parts, X.Y.Z. A new patch version (Z) only corrects. 
    git switch master
    git pull
    npm ci
-   git switch -c release/1.8.0
+   git switch -c release/1.9.0
    ```
 
    The name must be `release/X.Y.Z`. With another name, no tag is created.
-2. **Put the new number in the five files.** `npm version 1.8.0 --no-git-tag-version` changes `package.json` and `package-lock.json`. Edit the other three by hand: `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, and the `openflyover` entry of `src-tauri/Cargo.lock`.
+2. **Put the new number in the five files.** `npm version 1.9.0 --no-git-tag-version` changes `package.json` and `package-lock.json`. Edit the other three by hand: `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, and the `openflyover` entry of `src-tauri/Cargo.lock`.
 
    No check compares the five files. List the places that hold the new number:
 
@@ -1272,10 +1302,10 @@ A version number has three parts, X.Y.Z. A new patch version (Z) only corrects. 
    ```
 
    Each of the five files must appear, `package-lock.json` twice at its top. Other lines are packages that have the same number. Then run `cargo tree --locked` in `src-tauri/`. It fails if `Cargo.lock` and `Cargo.toml` disagree. Without Rust, the `rust` job of the pull request finds the same fault.
-3. **Name the version in `CHANGELOG.md`.** Rename `## Unreleased` to `## 1.8.0 (March 2027)`, with the current month.
-4. **Write the « Nouveautés » entry**, the window that presents a new version inside the app. Add a block at the top of `WHATS_NEW` in `src/ui/whatsNew.ts`, copied from the previous one. Set its `version` to `'1.8'`.
+3. **Name the version in `CHANGELOG.md`.** Rename `## Unreleased` to `## 1.9.0 (March 2027)`, with the current month.
+4. **Write the « Nouveautés » entry**, the window that presents a new version inside the app. Add a block at the top of `WHATS_NEW` in `src/ui/whatsNew.ts`, copied from the previous one. Set its `version` to `'1.9'`.
 
-   Name the texts after the version without its dot: `v18.<topic>.title` and `v18.<topic>.text`. Write them in the five `src/i18n/<lang>/news.ts`. The block reads them as `t('news.v18.<topic>.title')`.
+   Name the texts after the version without its dot: `v19.<topic>.title` and `v19.<topic>.text`. Write them in the five `src/i18n/<lang>/news.ts`. The block reads them as `t('news.v19.<topic>.title')`.
 
    Nothing reminds you of this step. Skip it for a version with corrections only.
 
@@ -1289,13 +1319,13 @@ A version number has three parts, X.Y.Z. A new patch version (Z) only corrects. 
    ```
    git status                                # lists the changed files: only those of the steps above
    git add -A                                # selects them all for the commit
-   git commit -m "chore(release): 1.8.0"
-   git push -u origin release/1.8.0
-   gh pr create --title "chore(release): 1.8.0" --body "Release 1.8.0"
+   git commit -m "chore(release): 1.9.0"
+   git push -u origin release/1.9.0
+   gh pr create --title "chore(release): 1.9.0" --body "Release 1.9.0"
    ```
 
    The e2e suite exports a real video on this branch. Wait for it.
-8. **Merge the pull request.** « Release tag » creates `v1.8.0`. « Desktop installers » then creates a draft release and builds.
+8. **Merge the pull request.** « Release tag » creates `v1.9.0`. « Desktop installers » then creates a draft release and builds.
 9. **Wait 15 to 30 minutes, then open the *Releases* page.** The workflow publishes the release once it holds an `.exe` file (Windows) and an `.AppImage` file (Linux). It does not wait for macOS.
 
    If the Windows or Linux build fails, the release stays a draft. Open the run and click *Re-run failed jobs*. The macOS job, run again, adds its file to the release already published.
@@ -1360,7 +1390,7 @@ An installed app looks for updates only when the user asks. It reads the latest 
 
 1. Open the release on GitHub, click *Edit*, tick *Set as a pre-release* and save. The app no longer offers it.
 2. Correct the fault on `master`.
-3. Release the next patch version, for example 1.8.1, with the procedure above. It reaches the copies already on the faulty version.
+3. Release the next patch version, for example 1.9.1, with the procedure above. It reaches the copies already on the faulty version.
 
 <a id="secrets"></a>
 ### Accounts and secrets
